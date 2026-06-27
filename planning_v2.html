@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Planning Centre d'Appels — Semaine 25/2026</title>
+<style>
+:root {
+  --navy:#1a2744; --navy2:#243460; --navy3:#2e4080;
+  --accent:#6366f1;
+  --front-bg:#dbeafe; --front:#1e40af;
+  --back-bg:#d1fae5; --back:#065f46;
+  --reunion-bg:#fef3c7; --reunion:#92400e;
+  --formation-bg:#ede9fe; --formation:#4c1d95;
+  --repos-bg:#e2e8f0; --repos:#475569;
+  --pause-bg:#f1f5f9; --pause:#94a3b8;
+  --t1:#c4b5fd; --t1t:#3b0764;
+  --t2:#a5b4fc; --t2t:#1e1b4b;
+  --t3:#93c5fd; --t3t:#1e3a5f;
+  --t4:#6ee7b7; --t4t:#064e3b;
+  --t5:#d8b4fe; --t5t:#581c87;
+  --t1m:#f9a8d4; --t1mt:#831843;
+  --t2m:#fda4af; --t2mt:#881337;
+  --t3am:#fdba74; --t3amt:#7c2d12;
+  --t3m:#fcd34d; --t3mt:#78350f;
+  --warn:#ef4444; --ok:#10b981; --mid:#f59e0b;
+  --bg:#f1f5f9; --white:#fff; --border:#e2e8f0;
+  --text:#1e293b; --muted:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:12px;}
+.app{display:flex;height:100vh;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:200px;min-width:200px;background:var(--navy);color:#fff;display:flex;flex-direction:column;overflow-y:auto;}
+.sb-logo{padding:16px 14px 10px;border-bottom:1px solid var(--navy2);}
+.sb-logo h1{font-size:14px;font-weight:700;}
+.sb-logo span{font-size:10px;color:#94a3b8;margin-top:2px;display:block;}
+.sb-sec{padding:10px 14px 4px;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#64748b;}
+.sb-item{padding:7px 14px;cursor:pointer;font-size:11px;color:#cbd5e1;border-left:3px solid transparent;display:flex;align-items:center;gap:7px;}
+.sb-item:hover{background:var(--navy2);color:#fff;}
+.sb-item.active{background:var(--navy3);color:#fff;border-left-color:var(--accent);}
+.sb-info{padding:10px 14px;font-size:10px;color:#94a3b8;line-height:1.7;border-top:1px solid var(--navy2);margin-top:auto;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* TOPBAR */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;}
+.topbar h2{font-size:14px;font-weight:700;color:var(--navy);flex:1;}
+.day-nav{display:flex;align-items:center;gap:6px;}
+.day-nav button{background:none;border:1px solid var(--border);border-radius:5px;padding:4px 10px;cursor:pointer;font-size:11px;}
+.day-nav button:hover{background:var(--bg);}
+.day-btn{padding:6px 12px;border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:11px;background:var(--white);font-weight:500;transition:all .1s;}
+.day-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.day-btn:hover:not(.active){background:var(--bg);}
+.btn{padding:5px 12px;border-radius:5px;border:none;cursor:pointer;font-size:11px;font-weight:500;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-outline{background:var(--white);border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{background:var(--bg);}
+
+/* TABS */
+.tabs-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;display:flex;}
+.tab-btn{padding:8px 14px;font-size:11px;font-weight:500;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* CONTENT */
+.content{flex:1;overflow:auto;padding:14px 16px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}
+.metric{background:var(--white);border:1px solid var(--border);border-radius:7px;padding:9px 12px;}
+.metric .ml{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.metric .mv{font-size:20px;font-weight:700;color:var(--navy);}
+.metric .ms{font-size:9px;color:var(--muted);margin-top:1px;}
+
+/* FILTERS */
+.filters{background:var(--white);border:1px solid var(--border);border-radius:7px;padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.filters label{font-size:10px;color:var(--muted);}
+.filters select,.filters input{font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:4px;background:var(--white);}
+
+/* LEGEND */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;}
+.ld{width:12px;height:12px;border-radius:2px;}
+
+/* TABLE */
+.tbl-wrap{background:var(--white);border:1px solid var(--border);border-radius:7px;overflow:auto;max-height:calc(100vh - 270px);}
+table{border-collapse:collapse;min-width:max-content;}
+thead{position:sticky;top:0;z-index:10;}
+
+/* Header */
+.th-agent{background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;font-weight:600;text-align:left;min-width:170px;position:sticky;left:0;z-index:11;}
+.th-slot{background:var(--navy);color:#fff;padding:5px 4px;font-size:9px;font-weight:500;text-align:center;min-width:48px;border-left:1px solid var(--navy2);}
+.th-slot.hour-start{border-left:2px solid #6366f1;}
+
+/* needs row */
+.tr-needs td{padding:2px 4px;border-bottom:2px solid var(--navy);font-size:9px;font-weight:700;text-align:center;}
+.tr-needs .td-agent{background:var(--navy);color:#fff;font-size:9px;text-align:left;padding-left:10px;position:sticky;left:0;z-index:5;}
+.n-crit{background:#fee2e2;color:#991b1b;}
+.n-warn{background:#fef3c7;color:#92400e;}
+.n-ok{background:#d1fae5;color:#065f46;}
+.n-zero{background:#f8fafc;color:#94a3b8;}
+
+/* agent rows */
+.tr-agent{border-bottom:1px solid var(--border);}
+.tr-agent:hover{background:#f8fafc;}
+.td-agent{position:sticky;left:0;background:var(--white);z-index:4;padding:4px 10px;min-width:170px;border-right:2px solid var(--border);}
+.tr-agent:hover .td-agent{background:#f8fafc;}
+.ag-name{font-weight:600;font-size:11px;color:var(--navy);}
+.ag-id{font-size:9px;color:var(--muted);}
+.ag-skills{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px;}
+.sk{display:inline-block;padding:1px 4px;border-radius:2px;font-size:8px;font-weight:700;}
+.sk.disabled{opacity:.35;text-decoration:line-through;}
+
+/* cells */
+.td-slot{padding:2px 3px;text-align:center;border-left:1px solid #f1f5f9;}
+.td-slot.hour-start{border-left:2px solid #e0e7ff;}
+.cell{display:inline-flex;align-items:center;justify-content:center;width:44px;height:24px;border-radius:3px;font-size:9px;font-weight:600;cursor:pointer;user-select:none;transition:opacity .1s;}
+.cell:hover{opacity:.75;}
+.cell.front{background:var(--front-bg);color:var(--front);}
+.cell.back{background:var(--back-bg);color:var(--back);}
+.cell.reunion{background:var(--reunion-bg);color:var(--reunion);}
+.cell.formation{background:var(--formation-bg);color:var(--formation);}
+.cell.repos{background:var(--repos-bg);color:var(--repos);}
+.cell.pause{background:var(--pause-bg);color:var(--pause);}
+.cell.t1{background:var(--t1);color:var(--t1t);}
+.cell.t2{background:var(--t2);color:var(--t2t);}
+.cell.t3{background:var(--t3);color:var(--t3t);}
+.cell.t4{background:var(--t4);color:var(--t4t);}
+.cell.t5{background:var(--t5);color:var(--t5t);}
+.cell.t1m{background:var(--t1m);color:var(--t1mt);}
+.cell.t2m{background:var(--t2m);color:var(--t2mt);}
+.cell.t3am{background:var(--t3am);color:var(--t3amt);}
+.cell.t3m{background:var(--t3m);color:var(--t3mt);}
+
+/* Modal */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--white);border-radius:10px;padding:18px 20px;min-width:300px;max-width:440px;box-shadow:0 8px 32px rgba(0,0,0,.15);}
+.modal h3{font-size:13px;font-weight:700;margin-bottom:4px;color:var(--navy);}
+.modal .modal-sub{font-size:10px;color:var(--muted);margin-bottom:12px;}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.act-btn{padding:9px;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;text-align:center;background:var(--white);transition:all .1s;}
+.act-btn:hover{transform:scale(1.02);}
+.act-btn.front{border-color:#3b82f6;color:var(--front);background:var(--front-bg);}
+.act-btn.back{border-color:#10b981;color:var(--back);background:var(--back-bg);}
+.act-btn.reunion{border-color:#f59e0b;color:var(--reunion);background:var(--reunion-bg);}
+.act-btn.formation{border-color:#8b5cf6;color:var(--formation);background:var(--formation-bg);}
+.act-btn.repos{border-color:#94a3b8;color:var(--repos);background:var(--repos-bg);}
+.modal-close{margin-top:10px;width:100%;padding:7px;border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:11px;background:var(--bg);}
+
+/* ===== RANGE SELECTION ===== */
+.range-selection {
+  position:absolute;top:4px;height:calc(100% - 8px);
+  background:rgba(99,102,241,.25);border:2px solid #6366f1;
+  border-radius:4px;pointer-events:none;z-index:15;
+  transition:none;
+}
+/* Activity popup */
+#activity-popup {
+  display:none;position:fixed;z-index:300;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.2);
+  padding:14px;min-width:240px;
+}
+#activity-popup h4 { font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px; }
+#activity-popup .popup-sub { font-size:10px;color:var(--muted);margin-bottom:10px; }
+.act-grid-pop { display:grid;grid-template-columns:1fr 1fr;gap:6px; }
+.act-pop-btn { padding:8px 10px;border-radius:6px;border:2px solid transparent;
+  cursor:pointer;font-size:11px;font-weight:700;text-align:left;display:flex;align-items:center;gap:6px; }
+.act-pop-btn:hover { filter:brightness(.92); }
+.act-pop-btn.front    { background:#dbeafe;color:#1e40af;border-color:#3b82f6; }
+.act-pop-btn.back     { background:#d1fae5;color:#065f46;border-color:#10b981; }
+.act-pop-btn.RS       { background:#fef3c7;color:#92400e;border-color:#f59e0b; }
+.act-pop-btn.FO       { background:#ede9fe;color:#4c1d95;border-color:#8b5cf6; }
+.act-pop-btn.reunion  { background:#fef3c7;color:#92400e;border-color:#f59e0b; }
+.act-pop-btn.formation{ background:#ede9fe;color:#4c1d95;border-color:#8b5cf6; }
+.act-pop-btn.repos    { background:#e2e8f0;color:#475569;border-color:#94a3b8; }
+.act-pop-btn.pause    { background:#1e293b;color:#fff;border-color:#0f172a; }
+.popup-range { font-size:11px;font-weight:600;color:var(--accent);
+  background:#eef2ff;padding:4px 8px;border-radius:4px;margin-bottom:8px;text-align:center; }
+.popup-close { width:100%;margin-top:8px;padding:5px;border:1px solid var(--border);
+  border-radius:5px;cursor:pointer;font-size:10px;background:var(--bg);color:var(--muted); }
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+
+/* ===== ACTION TOOLBAR ===== */
+#action-toolbar { display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;
+  box-shadow:0 8px 32px rgba(0,0,0,.35);z-index:200;align-items:center;gap:8px;flex-wrap:wrap;max-width:92vw; }
+#action-toolbar.visible { display:flex; }
+.tb-label { font-size:10px;color:#94a3b8; }
+.tb-btn { padding:7px 13px;border-radius:6px;border:none;cursor:pointer;font-size:11px;font-weight:700;transition:all .1s; }
+.tb-btn:hover { filter:brightness(1.15);transform:scale(1.03); }
+.tb-btn.front    { background:#dbeafe;color:#1e40af; }
+.tb-btn.back     { background:#d1fae5;color:#065f46; }
+.tb-btn.RS       { background:#fef3c7;color:#92400e; }
+.tb-btn.FO       { background:#ede9fe;color:#4c1d95; }
+.tb-btn.reunion  { background:#fef3c7;color:#92400e; }
+.tb-btn.formation{ background:#ede9fe;color:#4c1d95; }
+.tb-btn.repos    { background:#e2e8f0;color:#475569; }
+.tb-sep { width:1px;height:22px;background:#374151;margin:0 2px; }
+.tb-info { font-size:10px;color:#6ee7b7;font-weight:700; }
+.tb-close { background:#374151;color:#fff;padding:5px 10px;border-radius:5px;font-size:10px;cursor:pointer;border:none;margin-left:4px; }
+.gantt-block.selected { outline:2.5px solid #fbbf24;outline-offset:1px;filter:brightness(1.05); }
+</style>
+</head>
+<body>
+<div class="app">
+
+<nav class="sidebar">
+  <div class="sb-logo"><h1>📞 PlanningPro</h1><span>Centre d'Appels — S25 2026</span></div>
+  <div class="sb-sec">Vues</div>
+  <div class="sb-item active" onclick="showTab('planning')">📅 Planning jour</div>
+  <div class="sb-item" onclick="showTab('semaine')">📆 Vue semaine</div>
+  <div class="sb-item" onclick="showTab('besoins')">📈 Besoins 15min</div>
+  <div class="sb-item" onclick="showTab('agents')">👥 Agents</div>
+  <div class="sb-sec">IA</div>
+  <div class="sb-item" onclick="showTab('ia')">🤖 Copilote IA</div>
+  <div class="sb-sec">Journée</div>
+  <div id="sb-stats" style="padding:8px 14px;font-size:10px;color:#94a3b8;line-height:1.8;"></div>
+  <div class="sb-info">💡 Cliquez sur une cellule pour modifier l'activité</div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <h2 id="topbar-title">Lundi 15/06/2026</h2>
+    <div class="day-nav">
+      <button onclick="changeDay(-1)">◀</button>
+      <button class="day-btn active" id="dbtn-0" onclick="setDay(0)">Lun 15/06</button>
+      <button class="day-btn" id="dbtn-1" onclick="setDay(1)">Mar 16/06</button>
+      <button class="day-btn" id="dbtn-2" onclick="setDay(2)">Mer 17/06</button>
+      <button class="day-btn" id="dbtn-3" onclick="setDay(3)">Jeu 18/06</button>
+      <button class="day-btn" id="dbtn-4" onclick="setDay(4)">Ven 19/06</button>
+      <button onclick="changeDay(1)">▶</button>
+    </div>
+    <label style="font-size:11px;color:var(--muted)">Obj. back :</label>
+    <input id="obj-back" type="number" value="120" min="0" max="999" style="width:60px;font-size:11px;padding:4px 6px;border:1px solid var(--border);border-radius:5px;" onchange="OBJECTIF_BACK_H=parseInt(this.value)||120;renderMetrics()"> h
+    <button class="btn btn-outline" onclick="autoAssignAll();renderAll()">⚡ Auto-affecter</button>
+    <button class="btn btn-primary" onclick="exportCSV()">⬇ CSV</button>
+  </div>
+
+  <div class="tabs-bar">
+    <button class="tab-btn active" id="tab-planning" onclick="showTab('planning')">Planning 15min</button>
+    <button class="tab-btn" id="tab-semaine" onclick="showTab('semaine')">Vue semaine</button>
+    <button class="tab-btn" id="tab-besoins" onclick="showTab('besoins')">Analyse besoins</button>
+    <button class="tab-btn" id="tab-agents" onclick="showTab('agents')">Agents & Compétences</button>
+    <button class="tab-btn" id="tab-ia" onclick="showTab('ia')">🤖 Copilote IA</button>
+    <button class="tab-btn" id="tab-ia" onclick="showTab('ia')">🤖 Copilote IA</button>
+  </div>
+
+  <div class="content">
+
+    <div class="tab-panel active" id="panel-planning">
+      <div class="metrics" id="metrics"></div>
+      <div class="filters">
+        <label>Tranche :</label>
+        <select id="f-tranche" onchange="renderPlanning()">
+          <option value="">Toutes</option>
+          <option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>T5</option>
+          <option>T1M</option><option>T2M</option><option>T3AM</option><option>T3M</option>
+        </select>
+        <label>Compétence :</label>
+        <select id="f-skill" onchange="renderPlanning()">
+          <option value="">Toutes</option>
+          <option value="DSN">DSN</option><option value="FNSEA">FNSEA</option>
+          <option value="L9">L9</option><option value="PS">PS</option>
+          <option value="SEV">Sévéane</option>
+        </select>
+        <label>Nom :</label>
+        <input id="f-name" type="text" placeholder="Rechercher..." oninput="renderPlanning()">
+        <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+          <span style="font-size:10px;color:var(--muted)">Sélection :</span>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px" onclick="selectAll()" title="Ctrl+A">Tous</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px;color:#6366f1" onclick="selectSector(1)">S1</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px;color:#10b981" onclick="selectSector(2)">S2</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px;color:#f59e0b" onclick="selectSector(3)">S3</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px;color:#ef4444" onclick="selectSector(4)">S4</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:10px;color:#06b6d4" onclick="selectSector(5)">S5</button>
+          <div style="width:1px;height:18px;background:var(--border)"></div>
+          <label style="font-size:10px;color:var(--muted)">Vue :</label>
+          <select id="f-view" onchange="renderPlanning()" style="font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:4px">
+            <option value="activity">Activité</option>
+            <option value="tranche">Tranche</option>
+          </select>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="li"><div class="ld" style="background:var(--front-bg);border:1px solid #3b82f6"></div>Front</div>
+        <div class="li"><div class="ld" style="background:var(--back-bg);border:1px solid #10b981"></div>Back</div>
+        <div class="li"><div class="ld" style="background:var(--reunion-bg);border:1px solid #f59e0b"></div>Réunion</div>
+        <div class="li"><div class="ld" style="background:var(--formation-bg);border:1px solid #8b5cf6"></div>Formation</div>
+        <div class="li"><div class="ld" style="background:var(--pause-bg);border:1px solid #94a3b8"></div>Pause déj.</div>
+        <div class="li"><div class="ld" style="background:var(--repos-bg);border:1px solid #94a3b8"></div>Repos/Absent</div>
+        <div class="li"><div class="ld" style="background:var(--reunion-bg);border:1px solid #f59e0b"></div>RS (Réunion service)</div>
+        <div class="li"><div class="ld" style="background:var(--formation-bg);border:1px solid #8b5cf6"></div>FO (Formation)</div>
+        <div class="li"><div class="ld" style="background:#fee2e2;border:1px solid #ef4444"></div>Sous-staffé</div>
+        <div class="li"><div class="ld" style="background:#fef3c7;border:1px solid #f59e0b"></div>Limite</div>
+        <div class="li"><div class="ld" style="background:#d1fae5;border:1px solid #10b981"></div>OK</div>
+      </div>
+      <div id="gantt-container" style="overflow:auto;background:var(--white);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 280px);">
+        <div id="gantt-inner"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-semaine">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--navy)">Vue semaine — résumé par agent</h3>
+      <div class="tbl-wrap" style="max-height:calc(100vh - 200px)"><table id="week-table"></table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-ia">
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;height:calc(100vh - 180px)">
+        <div style="display:flex;flex-direction:column;gap:12px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 style="font-size:14px;font-weight:700;color:var(--navy)">Analyse automatique du planning</h3>
+            <button class="btn btn-primary" onclick="runAnalysis()" id="btn-analyze">Analyser le planning</button>
+          </div>
+          <div id="analysis-result" style="flex:1;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-y:auto;font-size:12px;line-height:1.6">
+            <div style="color:var(--muted);text-align:center;margin-top:40px">
+              <div style="font-size:32px;margin-bottom:8px">🤖</div>
+              <div>Cliquez sur Analyser le planning pour obtenir une analyse et des suggestions.</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+          <div style="padding:12px 14px;border-bottom:1px solid var(--border);background:var(--navy);color:#fff">
+            <div style="font-size:13px;font-weight:600">Copilote planning</div>
+            <div style="font-size:10px;color:#94a3b8;margin-top:2px">Posez vos questions ou demandez des ajustements</div>
+          </div>
+          <div id="chat-messages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 340px)"></div>
+          <div style="padding:10px;border-top:1px solid var(--border);display:flex;gap:8px">
+            <input id="chat-input" type="text" placeholder="Posez votre question..."
+              style="flex:1;font-size:12px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;outline:none"
+              onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="btn btn-primary" onclick="sendChat()" id="btn-send">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="panel-besoins">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--navy)">Analyse besoins vs couverture — quart d'heure</h3>
+      <div id="besoins-content"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-agents">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:14px;font-weight:700;color:var(--navy)">Agents & Compétences</h3>
+      </div>
+      <div class="tbl-wrap" style="max-height:calc(100vh - 200px)"><table id="agents-table"></table></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div class="modal-sub" id="modal-sub"></div>
+    <div class="act-grid" id="modal-acts"></div>
+    <button class="modal-close" onclick="closeModal()">Fermer</button>
+  </div>
+</div>
+
+<script>
+// ===== DONNÉES =====
+const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+const DATES = ['15/06','16/06','17/06','18/06','19/06'];
+
+// Créneaux 08:30 → 18:00 au 1/4h
+const SLOTS = [];
+for(let m=8*60+30; m<18*60+15; m+=15){
+  SLOTS.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+}
+
+// Tranches horaires définition
+const TRANCHES_DEF = {
+  T1:  {matin:['08:24','12:00'], apm:['12:45','16:45']},
+  T2:  {matin:['08:39','12:15'], apm:['13:00','17:00']},
+  T3:  {matin:['08:45','12:30'], apm:['13:15','17:06']},
+  T4:  {matin:['08:54','12:30'], apm:['13:15','17:15']},
+  T5:  {matin:['09:09','12:30'], apm:['13:15','17:30']},
+  T1M: {matin:['08:24','12:00'], apm:['12:45','16:45']},
+  T2M: {matin:['08:39','12:15'], apm:['13:00','17:00']},
+  T3AM:{matin:['09:15','12:45'], apm:['13:30','17:36']},
+  T3M: {matin:['08:45','12:30'], apm:['13:15','17:06']},
+  T8:  {matin:['09:44','13:00'], apm:['13:45','18:05']},
+};
+
+const TRANCHE_CLS = {T1:'t1',T2:'t2',T3:'t3',T4:'t4',T5:'t5',T1M:'t1m',T2M:'t2m',T3AM:'t3am',T3M:'t3m',T8:'t4'};
+
+const SKILL_COLORS = {
+  DSN:'#3b82f6',FNSEA:'#10b981',L9:'#f59e0b',PS:'#8b5cf6',SEV:'#ef4444',SEV_D:'#ec4899',SEV_O:'#06b6d4',AFFIL:'#22d3ee'
+};
+
+// Données réelles agents extraites des images
+// Tranche par jour: [L, Ma, Me, J, V] — null = repos/absent
+const AGENTS = [
+  {id:1, nom:'Camille ROUSSEAU', grh:'GV2961', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:4,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:false},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:2, nom:'Sophie MARTIN', grh:'GV2930', t:[null,'T5','T5',null,'T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:3, nom:'Laura PETIT', grh:'GV9085', t:[null,null,null,null,null], skills:{L9:{l:1,a:true},PS:{l:1,a:true}}},
+  {id:4, nom:'Julie BERNARD', grh:'GV2929', t:[null,'T1','T1',null,'T1'], skills:{DSN:{l:5,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:5,a:true},SEV:{l:1,a:true},SEV_D:{l:5,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:5, nom:'Marie DUPONT', grh:'GV2974', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:false}}},
+  {id:6, nom:'Nathalie LEFEBVRE', grh:'GV2966', t:[null,'T5','T5',null,'T2'], skills:{DSN:{l:4,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true}}},
+  {id:7, nom:'Claire MOREAU', grh:'GV2941', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:8, nom:'Isabelle GIRARD', grh:'GV2927', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:9, nom:'Aurélie THOMAS', grh:'GV3041', t:['T1','T1','T1M','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:10, nom:'Céline ROBERT', grh:'GV2959', t:[null,null,null,null,null], skills:{PS:{l:1,a:true},SEV:{l:5,a:true},SEV_D:{l:5,a:true},SEV_O:{l:5,a:true},AFFIL:{l:1,a:true}}},
+  {id:11, nom:'Virginie LEROY', grh:'GV2965', t:['T1','T1','T1','T1',null], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:4,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:12, nom:'Sandra BLANC', grh:'GV2948', t:['T1','T1','T1','T1','T1M'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:13, nom:'Pauline LAMBERT', grh:'GVA381', t:['T1','T1','T1','T1','T5'], skills:{DSN:{l:5,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:false},SEV:{l:5,a:true},SEV_D:{l:1,a:false},SEV_O:{l:5,a:false},AFFIL:{l:1,a:true}}},
+  {id:14, nom:'Émilie SIMON', grh:'GV8928', t:['T1M','T1M','T1M','T1M','T1M'], skills:{DSN:{l:4,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true}}},
+  {id:15, nom:'Sandrine MICHEL', grh:'GV5997', t:[null,'T5','T5','T5',null], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:16, nom:'Valérie DAVID', grh:'GV7539', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:17, nom:'Nathalie BERTRAND', grh:'GV8083', t:['T2','T2','T2','T2','T2'], skills:{DSN:{l:1,a:true},L9:{l:4,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:false}}},
+  {id:18, nom:'Anne ROUX', grh:'GV7170', t:['T2','T2',null,'T2','T2'], skills:{FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:19, nom:'Delphine VINCENT', grh:'GV6930', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:5,a:true},SEV_D:{l:5,a:true},SEV_O:{l:5,a:true}}},
+  {id:20, nom:'Stéphanie FOURNIER', grh:'GV5725', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:21, nom:'Véronique MOREL', grh:'GV3829', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:22, nom:'Nicolas DURAND', grh:'GV4251', t:[null,'T2','T2','T2','T2'], skills:{L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:23, nom:'Christelle LECOMTE', grh:'GVA150', t:[null,null,'T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:24, nom:'Hélène FONTAINE', grh:'GV6673', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:25, nom:'Patricia GARCIA', grh:'GV3832', t:['T5','T5','T5',null,null], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:4,a:true},PS:{l:1,a:true},SEV:{l:4,a:true},SEV_D:{l:4,a:true},SEV_O:{l:4,a:true},AFFIL:{l:1,a:true}}},
+  {id:26, nom:'Catherine MARTIN', grh:'GV3226', t:['T5','T5',null,'T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:27, nom:'Sylvie BONNET', grh:'GV8354', t:['T4','T4','T4','T4','T4'], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:28, nom:'Brigitte HENRY', grh:'GV4767', t:['T2','T2','T2','T2','T1'], skills:{DSN:{l:4,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true}}},
+  {id:29, nom:'Mathilde LEGRAND', grh:'GV9637', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:4,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:30, nom:'Florence CHEVALIER', grh:'GV3042', t:['T5','T5','T5','T5',null], skills:{DSN:{l:1,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:31, nom:'Thierry ROBIN', grh:'GV2952', t:['T4','T5',null,'T5','T5'], skills:{DSN:{l:2,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:5,a:true},SEV:{l:1,a:true},SEV_D:{l:5,a:true},SEV_O:{l:2,a:true}}},
+  {id:32, nom:'Karine MULLER', grh:'GV8932', t:[null,null,null,null,null], skills:{DSN:{l:5,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:2,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:33, nom:'François GARNIER', grh:'GV7904', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:5,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:34, nom:'Nadia FAURE', grh:'GV4330', t:[null,null,null,'T1','T1'], skills:{L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:35, nom:'Martine ROUSSEL', grh:'GV3154', t:['T3AM','T5',null,'T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:4,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:false}}},
+  {id:36, nom:'Julien PERRIN', grh:'GV7112', t:['T4','T4','T4','T4','T4'], skills:{L9:{l:1,a:true},PS:{l:4,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:37, nom:'Isabelle CLEMENT', grh:'GV9089', t:['T4','T5',null,'T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:5,a:true},SEV_D:{l:5,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:38, nom:'Sébastien BOURGEOIS', grh:'GV9636', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:39, nom:'Antoine MARCHAND', grh:'GVB291', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:4,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true}}},
+  {id:40, nom:'Pascale SIMON', grh:'GV2932', t:['T3M','T3M','T3M','T3M','T3M'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:4,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:1,a:true}}},
+  {id:41, nom:'Benoît RENARD', grh:'GVC269', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:42, nom:'Laure DUPUIS', grh:'GVC010', t:[null,'T5','T5','T5','T5'], skills:{L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:5,a:true},SEV_D:{l:5,a:true},SEV_O:{l:5,a:true}}},
+  {id:43, nom:'Corinne OLIVIER', grh:'GVA929', t:['T4','T4','T4','T4',null], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:44, nom:'Dominique PEREZ', grh:'GVA836', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:4,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true},AFFIL:{l:1,a:true}}},
+  {id:45, nom:'Monique LAMBERT', grh:'', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:4,a:true},SEV:{l:4,a:true},SEV_D:{l:1,a:true},SEV_O:{l:4,a:true}}},
+  {id:46, nom:'Joëlle BARBIER', grh:'', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:4,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:47, nom:'Michèle GUERIN', grh:'', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:48, nom:'Annette ROGER', grh:'', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:4,a:true},FNSEA:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_O:{l:4,a:true}}},
+  {id:49, nom:'Nadège FISCHER', grh:'', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:50, nom:'Christiane PERROT', grh:'', t:['T5','T5','T5','T5','T5'], skills:{FNSEA:{l:5,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true}}},
+  {id:51, nom:'Geneviève COLIN', grh:'', t:['T1','T1','T1','T1','T1'], skills:{DSN:{l:1,a:true},FNSEA:{l:2,a:true},L9:{l:1,a:true},PS:{l:1,a:true},SEV:{l:1,a:true},SEV_D:{l:1,a:true},SEV_O:{l:4,a:true}}},
+  {id:52, nom:'Élodie MARIN', grh:'', t:['T5','T5','T5','T5','T5'], skills:{DSN:{l:0,a:false},FNSEA:{l:4,a:true},L9:{l:4,a:true},PS:{l:2,a:true},SEV:{l:4,a:true},SEV_D:{l:4,a:true},SEV_O:{l:1,a:true}}}
+];
+
+// Volumes d'appels
+const VOLUMES = {
+  FNSEA:[12,14,10,10,16],DSN:[24,18,25,29,33],
+  L9:[86,94,87,57,83],PS:[99,133,112,97,111],
+  SEVEANE:[146,198,198,132,157],AFFIL:[129,130,121,142,104]
+};
+const DIST={FNSEA:{0:[0,0,2.3,2.3,2.3,9.2,0,3.2,10.5,0,5.5,6.9,4.6,2.3,0,0,0,0,0,0,0,0,7.9,4.6,4.6,11.4,0,2.3,3.2,0,5.6,2.3,4.6,0,2.3,2.3,0,0,0],1:[2.7,3.7,2.7,2.7,2.7,2.7,3.7,2.7,6.8,7.5,8,2.7,6.4,2.7,0,0,0,0,0,0,0,0,0,0,2.7,6.6,5.3,2.7,6.6,5.3,2.7,8,0,2.7,0,0,0,0,0],2:[0,2.2,2.2,4.4,4.4,0,12.8,7.9,4.4,3.1,6.6,0,11,0,0,0,0,0,0,0,0,0,0,3.1,2.2,8.6,3.1,4.4,7.5,2.2,3.1,4.4,2.2,0,0,0,0,0,0],3:[3.6,0,14.5,3.6,3.6,3.6,9,10.9,0,0,3.6,9,0,3.6,0,0,0,0,0,0,0,0,7.3,3.6,7.3,3.6,3.6,0,0,0,0,5.7,3.6,0,0,0,0,0,0],4:[17.6,6.3,4,8,0,5.6,8,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,5.6,9.9,4,5.6,5.6,0,0,0,0,0,0,4,8,0,0,0,0]},DSN:{0:[2.8,2,4,12.1,6.1,6.1,8.1,8.1,2.8,4,7.8,15,2.8,4,0,0,0,0,0,0,0,0,2,2,4,2,2,0,0,0,0,0,0,0,2,0,0,0,0],1:[2,1.6,7.4,5.7,7.4,4.9,3.3,1.6,4.9,6.6,4.1,4.5,4.1,2.5,0,0,0,0,0,0,0,0,2.5,4.1,2.5,4.1,3.8,2.5,4.1,4.1,3.3,3.9,0.8,0.8,2.8,0,0,0,0],2:[1.4,2.8,5.5,9.7,5.5,1.4,4.1,10.3,0,11.1,10.6,5.5,8.3,5.5,0,0,0,0,0,0,0,0,1.4,0,2.8,3.9,0,1.4,0,0,2.8,1.4,1.4,3.3,0,0,0,0,0],3:[0,3.9,7.8,13.5,7.8,0,0,5.5,5.5,11.7,7.8,0,11.7,3.9,0,0,0,0,0,0,0,0,0,0,3.9,0,0,7.8,3.9,5.5,0,0,0,0,0,0,0,0,0],4:[2.7,5.3,3.7,14.4,6.6,5.3,0,10.7,7.5,5.3,9.1,2.7,10.7,5.3,0,0,0,0,0,0,0,0,0,0,5.3,5.3,0,0,0,0,0,0,0,0,0,0,0,0,0]},L9:{0:[0,1.4,0.7,6.5,2.9,2.9,6.5,5.4,4.2,6.3,6.4,6.5,5.1,2.2,0,0,0,0,0,0,0,0,4.3,4.3,5.1,2.9,1.4,2.9,2.2,4.3,2.9,3.2,3.6,1.4,1.4,2.9,0,0,0],1:[2.2,1.7,3.4,6.1,2.8,3.9,3.6,4.2,5.2,5,4.7,5.6,3.6,3.9,0,0,0,0,0,0,0,0,2.8,5.2,1.7,3.4,3.4,3.4,3.8,2.8,4.1,4.5,3.6,2.2,1.7,1.7,0,0,0],2:[2.2,1.5,5.1,5.8,5.1,6.6,7.3,6.6,6.6,2.2,5.7,8.8,2.9,5.8,0,0,0,0,0,0,0,0,1.5,3.6,6.1,2.9,1.5,1.5,0.7,1.8,1.5,2.2,0.7,1.8,1.5,0.7,0,0,0],3:[4.6,2.3,4.6,1.1,6.8,4.6,1.1,8.4,3.9,8.1,5.6,2.3,3.4,1.1,0,0,0,0,0,0,0,0,6.8,4.6,3.4,2.3,6.8,3.4,1.6,1.1,3.4,1.1,1.1,3.9,1.1,1.1,0,0,0],4:[3.4,2.3,6.8,7.2,6.8,3.4,7.9,0,4.5,5.7,4.5,2.3,2.3,2.3,0,0,0,0,0,0,0,0,1.1,2.3,3.4,1.1,6.8,0,2.3,3.4,2.3,5.7,4.5,1.1,2.3,4.5,0,0,0]},PS:{0:[3.4,0,1.1,2.1,3.7,3.7,2.6,2.6,2.9,2.9,5.7,2.1,4.2,4.8,0,0,0,0,0,0,0,0,6.9,4.8,3.7,2.9,6.9,6.9,4.2,3.2,4.2,4.8,5.3,1.6,0.7,2.1,0,0,0],1:[0.4,1.9,1.5,2.2,3,4.1,6,2.4,5.6,3.5,3.3,3.5,4.8,4.4,0,0,0,0,0,0,0,0,8.3,6.3,2.2,4.8,4.1,2.1,4.9,2.5,3.1,6,1.9,4.1,2.2,1,0,0,0],2:[1.4,0.5,6.8,3.2,4.1,5,3.6,3.8,4.7,2.7,3.8,6.3,2.7,3.2,0,0,0,0,0,0,0,0,4.1,5.9,3.6,2.5,4.7,2.2,5,3,5,3.2,2.3,2,1.8,3,0,0,0],3:[0,0.8,4.4,2.4,3.3,3.3,2,3.3,4.3,4.1,4.5,4.3,4.9,4.9,0,0,0,0,0,0,0,0,4.9,4.9,4.1,6.1,3.3,8.2,5.7,5.6,3.3,2.8,2.4,0.8,1.6,0,0,0,0],4:[1,2.1,1,4.1,4.1,3.1,9.7,3.1,3.1,10.3,3.1,6.2,3.1,1,0,0,0,0,0,0,0,0,3.1,3.1,4.1,9.3,4.1,3.1,4.1,3.1,4.1,4.1,0,1,0,1.4,0,0,0]},SEVEANE:{0:[0,0,0.8,2,2,3.2,4.8,3.3,3.8,4.9,4.1,4.7,4,4.1,0,0,0,0,0,0,0,0,4.8,4.4,6,4,5.8,3.2,4,9.6,2.8,5.2,3.5,1.8,1.6,1.4,0,0,0],1:[0.3,0.3,2.9,1.6,2.9,3.9,4.8,4.2,4.5,4.7,4.1,4.4,3.2,2.1,0,0,0,0,0,0,0,0,6.3,4.8,5.2,2.3,1.2,3.9,4,5.2,4.8,3.8,4.2,4.5,2.4,3.5,0,0,0],2:[0,0.8,0.8,1.2,6.6,4.9,4.1,3.3,2.5,3.7,3.7,4.1,4.1,4.7,0,0,0,0,0,0,0,0,4.1,4.7,5.7,7.7,5.9,2.9,5.7,3.7,2.7,3.3,1.6,3,2.2,2.1,0,0,0],3:[0.8,0,2.3,2.3,3.1,0.8,3,2.7,3.5,3.4,1.5,7.2,4.6,5.4,0,0,0,0,0,0,0,0,5.6,2.3,4.6,4.6,3.1,4.6,3.9,3.4,3.4,5.6,6.2,5.6,3.1,3.1,0,0,0],4:[0,0.8,2.5,2.9,3.3,9.9,3.3,4.1,4.1,1.7,3.3,4.9,7.4,1.7,0,0,0,0,0,0,0,0,4.6,8.9,2.5,5,2.5,4.1,1.7,3.3,2.5,3.3,5.2,1.7,1.7,3.3,0,0,0]},AFFIL:{0:[2.4,1.3,4,4,4.4,2.2,3.6,3.6,3.5,4.4,5.1,3.7,6.9,5.3,0.4,0,0,0,0,0,0,0,4,4,4.4,2.7,3.6,4,3.1,2.2,4.8,4.4,2.2,3.1,2.1,0.4,0,0,0],1:[1.9,1.8,3.9,2.6,3.1,6.1,4.8,4.6,3.5,3.5,2.4,3.7,4.8,1.8,0,0,0,0,0,0,0,0,4.8,3.9,5.7,4.8,5,3.5,3.9,2.4,3.9,4.4,5,1.9,1.3,0.9,0,0,0],2:[3.4,3.1,4.2,5.4,6.3,4.2,5.2,2.1,2.3,6.2,0.5,6.8,4.3,4.2,0.5,0,0,0,0,0,0,0,5.5,4.4,3.6,2.1,1.4,4.2,2.3,3.1,3,2.7,3.3,3.9,0.5,1.3,0,0,0],3:[1.6,3.3,5.3,7.3,0.8,2.5,4.4,4.9,1.6,2.2,6.1,2.8,4.6,4.1,0,0,0,0,0,0,0,0,4.1,3.6,2.5,4.5,4.8,4.1,3.1,0,4.8,5.6,4.9,2.1,2,2.3,0,0,0],4:[3.4,2.6,3.4,5.8,4.7,7.1,7.2,4.3,6,4.3,3.8,7.1,6.3,3.4,0,0,0,0,0,0,0,0,0.9,5.1,1.7,2.6,3.4,4.3,2.6,0.9,1.7,0.9,1.7,3.8,1.2,0,0,0,0]}};
+
+// ===== STATE =====
+let currentDay = 0;
+let planning = {};   // planning[agentId][dayIdx][slotIdx] = 'front'|'back'|'reunion'|'formation'|'repos'|'pause'
+let modalCtx = null;
+
+function toMin(s){ const[h,m]=s.split(':').map(Number); return h*60+m; }
+
+function getSlotStatus(trancheId, slotIdx){
+  const t = TRANCHES_DEF[trancheId];
+  if(!t) return 'repos';
+  const sm = toMin(SLOTS[slotIdx]);
+  const ms = toMin(t.matin[0]), me = toMin(t.matin[1]);
+  const as = toMin(t.apm[0]),   ae = toMin(t.apm[1]);
+  if(sm >= ms && sm < me) return 'actif';
+  if(sm >= as && sm < ae) return 'actif';
+  if(sm >= me && sm < as) return 'pause';
+  return 'repos';
+}
+
+function calcNeeds(dayIdx){
+  return SLOTS.map((slot, si) => {
+    const m = toMin(slot);
+    // Fermeture appels 12:00 -> 14:00
+    if(m >= 12*60 && m < 14*60) return 0;
+    let t = 0;
+    ['FNSEA','DSN','L9','PS','SEVEANE','AFFIL'].forEach(l => {
+      const v = VOLUMES[l][dayIdx];
+      const d = DIST[l]?.[dayIdx]?.[si] || 0;
+      t += v * d / 100;
+    });
+    return Math.ceil(t);
+  });
+}
+
+// ===== METADATA =====
+// CDD (5 agents)
+const CDD_IDS = new Set([3, 10, 22, 34, 42]);
+
+// Secteurs (5 secteurs, 8-13 agents chacun)
+const SECTEURS = {
+  1: [1,2,4,5,7,9,12,16,21],          // 9 agents
+  2: [6,8,13,14,18,19,20,26,30,52],    // 10 agents
+  3: [15,17,23,24,25,27,28,29,33,35],  // 10 agents
+  4: [3,10,22,31,34,36,37,39,40,41,42,43,44], // 13 agents
+  5: [11,32,38,45,46,47,48,49,50,51]   // 10 agents
+};
+// Reverse map agent→secteur
+const AGENT_SECTEUR = {};
+Object.entries(SECTEURS).forEach(([sec, ids]) => ids.forEach(id => AGENT_SECTEUR[id] = +sec));
+
+// Objectif heures back (paramétrable)
+let OBJECTIF_BACK_H = 120;
+
+// T8 tranche: back pattern (APM: lun/mer/ven, MAT: mar/jeu)
+function getT8BackPeriod(di){ return [0,2,4].includes(di) ? 'apm' : 'matin'; }
+
+// Previous friday back period per agent (for alternance rule §8)
+// Default: alternate starting APM
+const lastFridayBack = {}; // agentId -> 'matin'|'apm'
+
+function getFridayBackPeriod(agentId){
+  if(lastFridayBack[agentId]) return lastFridayBack[agentId] === 'matin' ? 'apm' : 'matin';
+  return agentId % 2 === 0 ? 'matin' : 'apm'; // default alternance
+}
+
+// Get active slots for agent on day, split by matin/apm
+function getAgentActivePeriods(agentId, di){
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di];
+  if(!tr) return {matin:[], apm:[], all:[]};
+  const t = TRANCHES_DEF[tr];
+  if(!t) return {matin:[], apm:[], all:[]};
+  const matin=[], apm=[];
+  SLOTS.forEach((slot, si) => {
+    const m = toMin(slot);
+    if(m >= 12*60 && m < 14*60) return; // fermeture
+    const st = getSlotStatus(tr, si);
+    if(st !== 'actif') return;
+    if(m < 12*60) matin.push(si);
+    else apm.push(si);
+  });
+  return {matin, apm, all:[...matin,...apm]};
+}
+
+// Apply activity to a list of slot indices
+function applySlots(agentId, di, slots, act){
+  if(!planning[agentId]) planning[agentId]={};
+  if(!planning[agentId][di]) planning[agentId][di]={};
+  slots.forEach(si => { planning[agentId][di][si] = act; });
+}
+
+// Check if a slot is locked (RS, FO, formation, reunion, délégation)
+function isLocked(agentId, di, si){
+  const act = planning[agentId]?.[di]?.[si];
+  return act === 'RS' || act === 'FO' || act === 'formation' || act === 'reunion';
+}
+
+// Count available (non-locked) active slots in a period
+function availableSlots(agentId, di, slots){
+  return slots.filter(si => !isLocked(agentId, di, si));
+}
+
+// Assign a back block ensuring min consecutive length, preserving locked slots
+function assignBackBlock(agentId, di, slots, minSlots){
+  const avail = availableSlots(agentId, di, slots);
+  if(avail.length < minSlots) return false;
+  // Find longest consecutive run in avail
+  let bestRun = [], curRun = [];
+  for(let i=0;i<avail.length;i++){
+    if(curRun.length===0 || avail[i]===curRun[curRun.length-1]+1) curRun.push(avail[i]);
+    else { if(curRun.length>bestRun.length) bestRun=curRun; curRun=[avail[i]]; }
+  }
+  if(curRun.length>bestRun.length) bestRun=curRun;
+  if(bestRun.length < minSlots) return false;
+  // Use the full run as back
+  applySlots(agentId, di, bestRun, 'back');
+  return true;
+}
+
+// Check consecutive day pattern (rule §9 - no 3 same consecutive)
+function getBackPattern(agentId, di){
+  // Returns 'matin'|'apm'|'both'|'none' for the day
+  const p = planning[agentId]?.[di];
+  if(!p) return 'none';
+  const hasMat = SLOTS.some((s,si) => toMin(s)<12*60 && p[si]==='back');
+  const hasApm = SLOTS.some((s,si) => toMin(s)>=14*60 && p[si]==='back');
+  if(hasMat && hasApm) return 'both';
+  if(hasMat) return 'matin';
+  if(hasApm) return 'apm';
+  return 'none';
+}
+
+// ===== MAIN ALGORITHM =====
+function autoAssignAll(){
+  // Step 1: initialise all slots
+  for(let di=0;di<5;di++){
+    AGENTS.forEach(a => {
+      const tr = a.t[di];
+      if(!planning[a.id]) planning[a.id]={};
+      if(!planning[a.id][di]) planning[a.id][di]={};
+      SLOTS.forEach((slot,si) => {
+        if(isLocked(a.id, di, si)) return; // preserve RS/FO/etc
+        const m = toMin(slot);
+        const st = tr ? getSlotStatus(tr, si) : 'repos';
+        if(!tr || st==='repos') { planning[a.id][di][si]='repos'; return; }
+        if(st==='pause') { planning[a.id][di][si]='pause'; return; }
+        // fermeture 12-14h → back par défaut
+        if(m>=12*60 && m<14*60){ planning[a.id][di][si]='back'; return; }
+        planning[a.id][di][si]='front';
+      });
+    });
+  }
+
+  // Step 2: assign back blocks per agent per day
+  for(let di=0;di<5;di++){
+    // Get needs for coverage check
+    const needs = calcNeeds(di);
+
+    // Determine back period for each agent
+    AGENTS.forEach(a => {
+      if(!a.t[di]) return; // absent
+      const tr = a.t[di];
+      const periods = getAgentActivePeriods(a.id, di);
+      if(periods.all.length === 0) return;
+
+      let backPeriod;
+
+      // Rule §12: T8 agents have fixed back pattern
+      if(tr === 'T8'){
+        backPeriod = getT8BackPeriod(di);
+      }
+      // Rule §8: Friday alternance
+      else if(di === 4){
+        backPeriod = getFridayBackPeriod(a.id);
+      }
+      // Sector grouping (§7): try to align with majority of sector
+      else {
+        const sec = AGENT_SECTEUR[a.id];
+        const secAgents = (SECTEURS[sec]||[]).filter(id => {
+          const oa = AGENTS.find(x=>x.id===id);
+          return oa && oa.t[di];
+        });
+        const matCount = secAgents.filter(id => id!==a.id && getBackPattern(id,di)==='matin').length;
+        const apmCount = secAgents.filter(id => id!==a.id && getBackPattern(id,di)==='apm').length;
+        backPeriod = apmCount > matCount ? 'apm' : 'matin';
+
+        // Rule §9: no 3 consecutive same pattern
+        if(di >= 2){
+          const p1 = getBackPattern(a.id, di-1);
+          const p2 = getBackPattern(a.id, di-2);
+          if(p1 === backPeriod && p2 === backPeriod){
+            backPeriod = backPeriod === 'matin' ? 'apm' : 'matin';
+          }
+        }
+      }
+
+      // Determine min back slots: CDD min 1h (4 slots), CDI same
+      const minSlots = 4; // 1h = 4 x 15min
+
+      const targetSlots = backPeriod === 'matin' ? periods.matin : periods.apm;
+
+      // Half-day only (§11): min 1h30 = 6 slots
+      const halfDayOnly = periods.matin.length === 0 || periods.apm.length === 0;
+      const halfMin = halfDayOnly ? 6 : minSlots;
+
+      // Try to assign back on target period
+      const assigned = assignBackBlock(a.id, di, targetSlots, halfMin > targetSlots.length ? Math.min(halfMin, targetSlots.length) : minSlots);
+
+      // If failed and not half-day, try other period
+      if(!assigned && !halfDayOnly){
+        assignBackBlock(a.id, di, backPeriod==='matin' ? periods.apm : periods.matin, minSlots);
+      }
+
+      // Track friday back for next week (§8)
+      if(di === 4){
+        lastFridayBack[a.id] = backPeriod;
+      }
+    });
+
+    // Step 3: enforce coverage — no line with 0 competent agent in front (§2.2)
+    // and no negative adequacy beyond -2 (§14)
+    SLOTS.forEach((slot, si) => {
+      const m = toMin(slot);
+      if(m >= 12*60 && m < 14*60) return;
+      const need = needs[si];
+      if(need === 0) return;
+
+      // Check each skill line has at least 1 front
+      const SKILL_LINES_CHECK = ['FNSEA','DSN','L9','PS','SEV','SEV_D','SEV_O','AFFIL'];
+      SKILL_LINES_CHECK.forEach(sk => {
+        const competent = AGENTS.filter(a => a.t[di] && a.skills[sk]?.a && !isLocked(a.id,di,si));
+        if(competent.length === 0) return;
+        const frontCount = competent.filter(a => planning[a.id]?.[di]?.[si]==='front').length;
+        if(frontCount === 0){
+          // Force one back→front for this skill
+          const backOnes = competent.filter(a => planning[a.id]?.[di]?.[si]==='back');
+          if(backOnes.length > 0) planning[backOnes[0].id][di][si] = 'front';
+        }
+      });
+
+      // Check global adequacy (§14): max deficit = -2
+      const totalFront = AGENTS.filter(a => planning[a.id]?.[di]?.[si]==='front').length;
+      const deficit = need - totalFront;
+      if(deficit > 2){
+        // Pull back agents from back to front (prioritise by sector)
+        const backAgents = AGENTS.filter(a => a.t[di] && planning[a.id]?.[di]?.[si]==='back' && !isLocked(a.id,di,si));
+        const toMove = deficit - 2;
+        for(let i=0;i<Math.min(toMove,backAgents.length);i++){
+          planning[backAgents[i].id][di][si]='front';
+        }
+      }
+    });
+
+    // Step 4: fix micro-gaps (§13) — isolated back slots < 2 consecutive → convert to front
+    AGENTS.forEach(a => {
+      if(!a.t[di]) return;
+      const pDay = planning[a.id]?.[di];
+      if(!pDay) return;
+      SLOTS.forEach((slot,si) => {
+        if(pDay[si] !== 'back') return;
+        if(isLocked(a.id,di,si)) return;
+        const prev = si > 0 ? pDay[si-1] : null;
+        const next = si < SLOTS.length-1 ? pDay[si+1] : null;
+        // Isolated back (neither neighbor is back) → front
+        if(prev !== 'back' && next !== 'back'){
+          pDay[si] = 'front';
+        }
+      });
+    });
+  }
+}
+
+function autoAssignDay(di){
+  // Reset day and re-run full algo for that day
+  AGENTS.forEach(a => {
+    if(!planning[a.id]) planning[a.id]={};
+    if(!planning[a.id][di]) planning[a.id][di]={};
+    // preserve locked activities
+    SLOTS.forEach((_,si) => {
+      if(!isLocked(a.id,di,si)) delete planning[a.id][di][si];
+    });
+  });
+  autoAssignAll();
+}
+
+// ===== GANTT PLANNING =====
+const GANTT_START = 8*60+30;  // 08:30
+const GANTT_END   = 18*60+15; // 18:15
+const GANTT_TOTAL = GANTT_END - GANTT_START; // minutes
+const PX_PER_MIN  = 3;        // pixels per minute → 15min = 45px
+
+const ACT_META = {
+  front:      {label:'Front',    color:'#1e40af', bg:'#dbeafe', border:'#3b82f6'},
+  back:       {label:'Back',     color:'#065f46', bg:'#d1fae5', border:'#10b981'},
+  RS:         {label:'RS',       color:'#92400e', bg:'#fef3c7', border:'#f59e0b'},
+  FO:         {label:'FO',       color:'#4c1d95', bg:'#ede9fe', border:'#8b5cf6'},
+  reunion:    {label:'Réunion',  color:'#92400e', bg:'#fef3c7', border:'#f59e0b'},
+  formation:  {label:'Formation',color:'#4c1d95', bg:'#ede9fe', border:'#8b5cf6'},
+  pause:      {label:'',         color:'#fff',    bg:'#1e293b', border:'#0f172a'},
+  pause_am:   {label:'',         color:'#fff',    bg:'#1e293b', border:'#0f172a'},
+  repos:      {label:'',         color:'#cbd5e1', bg:'transparent', border:'transparent'},
+};
+
+// Compute pause slots for an agent based on their tranche
+// Pause matin: middle 15min of matin active slots
+// Pause apm: middle 15min of apm active slots
+function getPauseSlots(agentId, di){
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di];
+  if(!tr) return {matin:null, apm:null};
+  const t = TRANCHES_DEF[tr];
+  if(!t) return {matin:null, apm:null};
+
+  // Matin active slots (excluding lunch closure)
+  const matinSlots = SLOTS.reduce((acc,s,si)=>{
+    const m=toMin(s);
+    if(m>=toMin(t.matin[0]) && m<toMin(t.matin[1]) && m<12*60) acc.push({si,m});
+    return acc;
+  },[]);
+  // APM active slots
+  const apmSlots = SLOTS.reduce((acc,s,si)=>{
+    const m=toMin(s);
+    if(m>=toMin(t.apm[0]) && m<toMin(t.apm[1]) && m>=14*60) acc.push({si,m});
+    return acc;
+  },[]);
+
+  // Place pause at ~60% of the way through each half
+  const pauseMin = 15;
+  const matPause = matinSlots.length>=4
+    ? matinSlots[Math.floor(matinSlots.length*0.6)].m : null;
+  const apmPause = apmSlots.length>=4
+    ? apmSlots[Math.floor(apmSlots.length*0.6)].m : null;
+
+  return {matin: matPause, apm: apmPause, durMin: pauseMin};
+}
+
+// Convert planning slots to blocks [{act, startMin, endMin}]
+function slotsToBlocks(agentId, di){
+  const p = planning[agentId]?.[di] || {};
+  const blocks = [];
+  let cur = null;
+  SLOTS.forEach((slot, si) => {
+    const act = p[si] || 'repos';
+    const m = toMin(slot);
+    if(!cur || cur.act !== act){
+      if(cur) cur.endMin = m;
+      cur = {act, startMin: m, endMin: m+15};
+      if(act !== 'repos') blocks.push(cur);
+    } else {
+      cur.endMin = m+15;
+    }
+  });
+  const base = blocks.filter(b => b.act !== 'repos' && b.endMin > b.startMin);
+
+  // Inject pause blocks
+  const pauses = getPauseSlots(agentId, di);
+  const result = [];
+  [
+    pauses.matin ? {act:'pause', startMin:pauses.matin, endMin:pauses.matin+pauses.durMin} : null,
+    pauses.apm   ? {act:'pause_am', startMin:pauses.apm,   endMin:pauses.apm+pauses.durMin}   : null,
+  ].filter(Boolean).forEach(pb => {
+    base.forEach(b => {
+      // Split block around pause
+      if(b.startMin < pb.startMin && b.endMin > pb.endMin){
+        result.push({act:b.act, startMin:b.startMin, endMin:pb.startMin});
+        result.push({act:b.act, startMin:pb.endMin,   endMin:b.endMin});
+      } else if(b.endMin <= pb.startMin || b.startMin >= pb.endMin){
+        result.push(b);
+      }
+      // block fully inside pause → drop
+    });
+    result.push(pb);
+  });
+
+  // If no pauses, return base
+  const hasPause = pauses.matin || pauses.apm;
+  return (hasPause ? result : base).filter(b=>b.endMin>b.startMin).sort((a,b)=>a.startMin-b.startMin);
+}
+
+// Convert blocks back to slots
+function blocksToSlots(agentId, di, blocks){
+  if(!planning[agentId]) planning[agentId]={};
+  if(!planning[agentId][di]) planning[agentId][di]={};
+  // Reset active slots to repos
+  SLOTS.forEach((_,si)=>{
+    if(!isLocked(agentId,di,si)) planning[agentId][di][si]='repos';
+  });
+  // Apply blocks
+  blocks.forEach(b=>{
+    SLOTS.forEach((slot,si)=>{
+      const m = toMin(slot);
+      if(m >= b.startMin && m < b.endMin){
+        if(!isLocked(agentId,di,si)) planning[agentId][di][si]=b.act;
+      }
+    });
+  });
+}
+
+// Snap minute to nearest 15
+function snap15(m){ return Math.round(m/15)*15; }
+
+function minToX(m){ return (m - GANTT_START)*PX_PER_MIN; }
+function xToMin(x){ return snap15(x/PX_PER_MIN + GANTT_START); }
+
+// ====== DRAG STATE ======
+let dragState = null; // {agentId, di, blockIdx, type:'move'|'resize-left'|'resize-right', startX, origStart, origEnd, blocks}
+
+function renderPlanning(){
+  const di = currentDay;
+  const needs = calcNeeds(di);
+  const fTranche = document.getElementById('f-tranche').value;
+  const fSkill   = document.getElementById('f-skill').value;
+  const fName    = document.getElementById('f-name').value.toLowerCase();
+
+  let agents = AGENTS.filter(a => {
+    if(!a.t[di]) return false;
+    if(fTranche && a.t[di] !== fTranche) return false;
+    if(fSkill){
+      const sk=a.skills[fSkill];
+      if(!sk||!sk.a) return false;
+    }
+    if(fName && !a.nom.toLowerCase().includes(fName)) return false;
+    return true;
+  });
+  agents.sort((a,b)=>{
+    const sa=AGENT_SECTEUR[a.id]||99, sb=AGENT_SECTEUR[b.id]||99;
+    return sa!==sb ? sa-sb : a.nom.localeCompare(b.nom);
+  });
+
+  const totalW = GANTT_TOTAL * PX_PER_MIN;
+  const AGENT_H = 52;
+  const HEADER_H = 36;
+  const LEFT_W = 200;
+
+  const secColors2 = {1:'#6366f1',2:'#10b981',3:'#f59e0b',4:'#ef4444',5:'#06b6d4'};
+  const secNames = {1:'Secteur 1',2:'Secteur 2',3:'Secteur 3',4:'Secteur 4',5:'Secteur 5'};
+
+  // Build HTML
+  let html = `<div style="display:flex;position:sticky;top:0;z-index:20;background:var(--white);border-bottom:2px solid var(--border)">`;
+  // Left header
+  html += `<div style="min-width:${LEFT_W}px;width:${LEFT_W}px;border-right:2px solid var(--border);padding:6px 10px;font-size:10px;font-weight:600;color:var(--muted);display:flex;align-items:center;">AGENT</div>`;
+  // Stat cols
+  html += `<div style="min-width:130px;width:130px;border-right:2px solid var(--border);padding:6px 6px;font-size:10px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px;"><span>% JOUR</span><span>% SEM.</span></div>`;
+  // Time axis
+  html += `<div style="position:relative;width:${totalW}px;min-width:${totalW}px;height:${HEADER_H}px;">`;
+  // Hour marks
+  for(let hh=9;hh<=18;hh++){
+    const m = hh*60;
+    if(m < GANTT_START || m > GANTT_END) continue;
+    const x = minToX(m);
+    const isClosed = m>=12*60 && m<14*60;
+    html += `<div style="position:absolute;left:${x}px;top:0;height:100%;border-left:1px solid ${isClosed?'#6b7280':'var(--border)'};padding-left:3px;font-size:9px;color:${isClosed?'#6b7280':'var(--muted)'};padding-top:8px;white-space:nowrap">${String(hh).padStart(2,'0')}:00</div>`;
+  }
+  // Quarter marks
+  for(let m2=GANTT_START;m2<GANTT_END;m2+=15){
+    if(m2%60===0) continue;
+    const x=minToX(m2);
+    html += `<div style="position:absolute;left:${x}px;top:20px;height:16px;border-left:1px solid #f1f5f9"></div>`;
+  }
+  // Closed zone
+  html += `<div style="position:absolute;left:${minToX(12*60)}px;top:0;width:${(14-12)*60*PX_PER_MIN}px;height:100%;background:rgba(75,85,99,.08);pointer-events:none"></div>`;
+  html += `</div></div>`;
+
+  // Needs row
+  html += `<div style="display:flex;background:#1a2744;border-bottom:2px solid #3b5998;position:sticky;top:${HEADER_H}px;z-index:19">`;
+  html += `<div style="min-width:${LEFT_W}px;width:${LEFT_W}px;border-right:2px solid #3b5998;padding:4px 10px;font-size:9px;color:#93c5fd;font-weight:600;display:flex;align-items:center;">📊 Besoin agents</div>`;
+  html += `<div style="min-width:130px;width:130px;border-right:2px solid #3b5998;"></div>`;
+  html += `<div style="position:relative;width:${totalW}px;min-width:${totalW}px;height:28px;">`;
+  // Need bars
+  SLOTS.forEach((slot,si)=>{
+    const m=toMin(slot);
+    if(m>=12*60&&m<14*60) return;
+    const n=needs[si]; if(!n) return;
+    const fronts=AGENTS.filter(a=>planning[a.id]?.[di]?.[si]==='front').length;
+    const pct=Math.min(fronts/Math.max(n,1),1);
+    const col=fronts>=n?'#10b981':fronts>=n*.8?'#f59e0b':'#ef4444';
+    const x=minToX(m);
+    html += `<div style="position:absolute;left:${x+1}px;bottom:0;width:${15*PX_PER_MIN-2}px;background:${col}33;border-top:2px solid ${col};height:${Math.max(8,pct*24)}px" title="${fronts}/${n} agents"></div>`;
+    html += `<div style="position:absolute;left:${x}px;top:2px;width:${15*PX_PER_MIN}px;font-size:8px;color:${col};font-weight:700;text-align:center">${n}</div>`;
+  });
+  html += `</div></div>`;
+
+  // Agent rows grouped by sector
+  let lastSec = null;
+  agents.forEach(a=>{
+    const sec = AGENT_SECTEUR[a.id]||0;
+    const col2 = secColors2[sec]||'#94a3b8';
+    const isCDD = CDD_IDS.has(a.id);
+
+    // Sector header
+    if(sec !== lastSec){
+      lastSec = sec;
+      const secCount = agents.filter(x=>AGENT_SECTEUR[x.id]===sec).length;
+      html += `<div style="display:flex;background:${col2}18;border-top:2px solid ${col2};border-bottom:1px solid ${col2}33;">
+        <div style="min-width:${LEFT_W}px;padding:3px 10px;font-size:10px;font-weight:700;color:${col2}">${secNames[sec]||'Secteur ?'} <span style="font-weight:400;opacity:.7">${secCount} agents</span></div>
+        <div style="flex:1"></div>
+      </div>`;
+    }
+
+    // Compute stats
+    const ds = agentDayStatsW(a.id, di);
+    const ws = agentWeekStatsW(a.id);
+    const warnDay  = ds.front<50 && ds.total>0;
+    const warnWeek = DAYS.some((_,d2)=>{ const s=agentDayStatsW(a.id,d2); return a.t[d2]&&s.total>0&&s.front<50; });
+
+    // Blocks for this agent
+    const blocks = slotsToBlocks(a.id, di);
+
+    html += `<div class="gantt-row" data-agent="${a.id}" data-di="${di}"
+      style="display:flex;border-bottom:1px solid var(--border);height:${AGENT_H}px;background:${warnDay?'#fff7f7':'var(--white)'};position:relative;">`;
+
+    // Agent label — click to select
+    html += `<div data-agent-label="${a.id}"
+      style="min-width:${LEFT_W}px;width:${LEFT_W}px;border-right:2px solid var(--border);padding:4px 10px;display:flex;flex-direction:column;justify-content:center;position:sticky;left:0;background:${warnDay?'#fff7f7':'var(--white)'};z-index:5;cursor:pointer;transition:background .1s;"
+      onclick="toggleAgentSelect(${a.id})"
+      title="Cliquer pour sélectionner / désélectionner">
+      <div style="font-size:11px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:3px">
+        <span style="font-size:14px;opacity:.4;margin-right:2px">☐</span>
+        ${warnDay?'⚠️ ':''}${a.nom}
+        ${isCDD?'<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:2px;font-size:7px;padding:0 2px">CDD</span>':''}
+        <span style="background:${col2}22;color:${col2};border:1px solid ${col2}55;border-radius:2px;font-size:7px;padding:0 3px">S${sec}</span>
+      </div>
+      <div style="font-size:9px;color:var(--muted)">${a.t[di]||''}</div>
+    </div>`;
+
+    // Stat columns
+    html += `<div style="min-width:130px;width:130px;border-right:2px solid var(--border);padding:3px 6px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:9px;">
+      <div style="display:flex;gap:4px">
+        <span style="color:${warnDay?'#b91c1c':'#1e40af'};font-weight:700">${ds.front}%F</span>
+        <span style="color:#065f46;font-weight:700">${ds.back}%B</span>
+      </div>
+      <div style="display:flex;height:4px;border-radius:2px;overflow:hidden">
+        <div style="width:${ds.front}%;background:#3b82f6"></div>
+        <div style="width:${ds.back}%;background:#10b981"></div>
+        <div style="width:${ds.other||0}%;background:#f59e0b"></div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <span style="color:${warnWeek?'#b45309':'#1e40af'};font-weight:600">${ws.front}%F sem</span>
+      </div>
+    </div>`;
+
+    // Timeline area — drag to select range
+    html += `<div class="gantt-timeline" data-agent="${a.id}" data-di="${di}"
+      style="position:relative;width:${totalW}px;min-width:${totalW}px;height:${AGENT_H}px;cursor:crosshair;"
+      onmousedown="ganttRangeStart(event,${a.id},${di})"
+      ondblclick="ganttAddBlock(event,${a.id},${di})">`;
+
+    // Closed zone bg
+    html += `<div style="position:absolute;left:${minToX(12*60)}px;top:0;width:${2*60*PX_PER_MIN}px;height:100%;background:rgba(75,85,99,.06);pointer-events:none;border-left:1px dashed #9ca3af;border-right:1px dashed #9ca3af"></div>`;
+
+    // Hour grid lines
+    for(let hh=9;hh<=18;hh++){
+      const m=hh*60; if(m<GANTT_START||m>GANTT_END) continue;
+      html += `<div style="position:absolute;left:${minToX(m)}px;top:0;height:100%;border-left:1px solid #f1f5f9;pointer-events:none"></div>`;
+    }
+
+    // Activity blocks
+    blocks.forEach((b,bi)=>{
+      const meta = ACT_META[b.act]||ACT_META.front;
+      const x = minToX(b.startMin);
+      const w = Math.max((b.endMin-b.startMin)*PX_PER_MIN-2, 8);
+      const dur = b.endMin - b.startMin;
+      const h_start = Math.floor(b.startMin/60).toString().padStart(2,'0')+':'+(b.startMin%60).toString().padStart(2,'0');
+      const h_end   = Math.floor(b.endMin/60).toString().padStart(2,'0')+':'+(b.endMin%60).toString().padStart(2,'0');
+      html += `
+        <div class="gantt-block" data-agent="${a.id}" data-di="${di}" data-bi="${bi}"
+          style="position:absolute;left:${x}px;top:6px;width:${w}px;height:${AGENT_H-14}px;
+            background:${meta.bg};border:1.5px solid ${meta.border};border-radius:4px;
+            display:flex;align-items:center;overflow:hidden;cursor:move;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.08)"
+          title="${meta.label} ${h_start}→${h_end} (${dur}min)"
+          oncontextmenu="ganttBlockMenu(event,${a.id},${di},${bi});return false">
+          <div class="gantt-resize-left" data-agent="${a.id}" data-di="${di}" data-bi="${bi}"
+            style="position:absolute;left:0;top:0;width:8px;height:100%;cursor:w-resize;background:${meta.border}44;z-index:2"></div>
+          <div style="flex:1;padding:0 10px;overflow:hidden;">
+            <div style="font-size:9px;font-weight:700;color:${meta.color};white-space:nowrap">${meta.label}</div>
+            ${w>60?`<div style="font-size:8px;color:${meta.color};opacity:.7">${h_start}→${h_end}</div>`:''}
+          </div>
+          <div class="gantt-resize-right" data-agent="${a.id}" data-di="${di}" data-bi="${bi}"
+            style="position:absolute;right:0;top:0;width:8px;height:100%;cursor:e-resize;background:${meta.border}44;z-index:2"></div>
+        </div>`;
+    });
+
+    html += `</div></div>`; // timeline + row
+  });
+
+  document.getElementById('gantt-inner').innerHTML = html;
+  initGanttDrag();
+  setTimeout(updateTimeLine, 50);
+}
+
+// ===== RANGE SELECTION =====
+let rangeState = null;
+
+function ganttRangeStart(e, agentId, di){
+  if(e.target.classList.contains('gantt-block')||
+     e.target.classList.contains('gantt-resize-left')||
+     e.target.classList.contains('gantt-resize-right')) return;
+  e.preventDefault();
+  const timeline = e.currentTarget;
+  const rect = timeline.getBoundingClientRect();
+  const startMin = snap15(xToMin(e.clientX - rect.left));
+  const overlay = document.createElement('div');
+  overlay.className = 'range-selection';
+  overlay.style.left = minToX(startMin)+'px';
+  overlay.style.width = '0px';
+  timeline.appendChild(overlay);
+  rangeState = {agentId, di, startMin, endMin:startMin, overlay, rect};
+  document.addEventListener('mousemove', ganttRangeMove);
+  document.addEventListener('mouseup', ganttRangeEnd);
+}
+
+function ganttRangeMove(e){
+  if(!rangeState) return;
+  const curMin = Math.max(GANTT_START, Math.min(GANTT_END, snap15(xToMin(e.clientX - rangeState.rect.left))));
+  rangeState.endMin = curMin;
+  const s = Math.min(rangeState.startMin, curMin);
+  const en = Math.max(rangeState.startMin, curMin)+15;
+  rangeState.overlay.style.left  = minToX(s)+'px';
+  rangeState.overlay.style.width = Math.max(0,(en-s)*PX_PER_MIN)+'px';
+}
+
+function ganttRangeEnd(e){
+  document.removeEventListener('mousemove', ganttRangeMove);
+  document.removeEventListener('mouseup', ganttRangeEnd);
+  if(!rangeState) return;
+  const {agentId, di, overlay} = rangeState;
+  const rawStart = Math.min(rangeState.startMin, rangeState.endMin);
+  const rawEnd   = Math.max(rangeState.startMin, rangeState.endMin)+15;
+  overlay.remove();
+  if(rawEnd-rawStart < 15){ rangeState=null; return; }
+  openActivityPopup(agentId, di, rawStart, rawEnd, e.clientX, e.clientY);
+  rangeState = null;
+}
+
+let popupCtx = null;
+
+function openActivityPopup(agentId, di, startMin, endMin, px, py){
+  const a = AGENTS.find(x=>x.id===agentId);
+  popupCtx = {agentId, di, startMin, endMin};
+  const fmt = m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  document.getElementById('popup-agent-name').textContent = a.nom;
+  document.getElementById('popup-day').textContent = DAYS[di]+' '+DATES[di];
+  document.getElementById('popup-range').textContent = fmt(startMin)+' → '+fmt(endMin);
+  const popup = document.getElementById('activity-popup');
+  popup.style.display = 'block';
+  let left=px+12, top=py-10;
+  if(left+260>window.innerWidth) left=px-270;
+  if(top+340>window.innerHeight) top=window.innerHeight-350;
+  popup.style.left = Math.max(4,left)+'px';
+  popup.style.top  = Math.max(4,top)+'px';
+}
+
+function applyRangeActivity(act){
+  if(!popupCtx) return;
+  const {agentId, di, startMin, endMin} = popupCtx;
+  if(!planning[agentId]) planning[agentId]={};
+  if(!planning[agentId][di]) planning[agentId][di]={};
+  SLOTS.forEach((slot,si)=>{
+    const m=toMin(slot);
+    if(m>=startMin && m<endMin){
+      const cur=planning[agentId][di][si];
+      if(act!=='repos'&&(cur==='RS'||cur==='FO')) return;
+      planning[agentId][di][si]=act;
+    }
+  });
+  closeActivityPopup();
+  renderAll();
+}
+
+function closeActivityPopup(){
+  const popup=document.getElementById('activity-popup');
+  if(popup) popup.style.display='none';
+  popupCtx=null;
+}
+
+document.addEventListener('mousedown', e=>{
+  const popup=document.getElementById('activity-popup');
+  if(popup&&popup.style.display==='block'&&!popup.contains(e.target)) closeActivityPopup();
+});
+
+// ====== GANTT DRAG & DROP ======
+function initGanttDrag(){
+  document.querySelectorAll('.gantt-block').forEach(el=>{
+    el.addEventListener('mousedown', ganttBlockMouseDown);
+  });
+  document.querySelectorAll('.gantt-resize-left').forEach(el=>{
+    el.addEventListener('mousedown', e=>{ e.stopPropagation(); ganttResizeMouseDown(e,'left'); });
+  });
+  document.querySelectorAll('.gantt-resize-right').forEach(el=>{
+    el.addEventListener('mousedown', e=>{ e.stopPropagation(); ganttResizeMouseDown(e,'right'); });
+  });
+}
+
+function ganttBlockMouseDown(e){
+  if(e.target.classList.contains('gantt-resize-left')||e.target.classList.contains('gantt-resize-right')) return;
+  e.preventDefault();
+  const el = e.currentTarget;
+  const agentId = +el.dataset.agent;
+  const di = +el.dataset.di;
+  const bi = +el.dataset.bi;
+  const blocks = slotsToBlocks(agentId, di);
+  dragState = {agentId, di, bi, type:'move', startX:e.clientX,
+    origStart:blocks[bi].startMin, origEnd:blocks[bi].endMin, blocks};
+  document.addEventListener('mousemove', ganttMouseMove);
+  document.addEventListener('mouseup', ganttMouseUp);
+}
+
+function ganttResizeMouseDown(e, side){
+  e.preventDefault();
+  const el = e.currentTarget;
+  const agentId = +el.dataset.agent;
+  const di = +el.dataset.di;
+  const bi = +el.dataset.bi;
+  const blocks = slotsToBlocks(agentId, di);
+  dragState = {agentId, di, bi, type: side==='left'?'resize-left':'resize-right',
+    startX:e.clientX, origStart:blocks[bi].startMin, origEnd:blocks[bi].endMin, blocks};
+  document.addEventListener('mousemove', ganttMouseMove);
+  document.addEventListener('mouseup', ganttMouseUp);
+}
+
+function ganttMouseMove(e){
+  if(!dragState) return;
+  const dx = e.clientX - dragState.startX;
+  const dMin = snap15(dx / PX_PER_MIN);
+  const b = dragState.blocks[dragState.bi];
+  const dur = dragState.origEnd - dragState.origStart;
+
+  if(dragState.type === 'move'){
+    b.startMin = Math.max(GANTT_START, Math.min(GANTT_END-dur, dragState.origStart + dMin));
+    b.endMin   = b.startMin + dur;
+  } else if(dragState.type === 'resize-left'){
+    b.startMin = Math.max(GANTT_START, Math.min(dragState.origEnd-15, dragState.origStart+dMin));
+  } else {
+    b.endMin = Math.min(GANTT_END, Math.max(dragState.origStart+15, dragState.origEnd+dMin));
+  }
+  // Live update block position
+  const el = document.querySelector(`.gantt-block[data-agent="${dragState.agentId}"][data-di="${dragState.di}"][data-bi="${dragState.bi}"]`);
+  if(el){
+    el.style.left = minToX(b.startMin)+'px';
+    el.style.width = Math.max((b.endMin-b.startMin)*PX_PER_MIN-2, 8)+'px';
+  }
+}
+
+function ganttMouseUp(){
+  if(!dragState) return;
+  // Commit changes
+  blocksToSlots(dragState.agentId, dragState.di, dragState.blocks);
+  dragState = null;
+  document.removeEventListener('mousemove', ganttMouseMove);
+  document.removeEventListener('mouseup', ganttMouseUp);
+  renderAll();
+}
+
+// Double-click to add a block
+function ganttAddBlock(e, agentId, di){
+  const timeline = e.currentTarget;
+  const rect = timeline.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const m = snap15(xToMin(x));
+  openBlockModal(agentId, di, m, m+60);
+}
+
+// Right-click context menu on block
+function ganttBlockMenu(e, agentId, di, bi){
+  const blocks = slotsToBlocks(agentId, di);
+  const b = blocks[bi];
+  openBlockModal(agentId, di, b.startMin, b.endMin, bi);
+}
+
+// Block modal: change activity + optionally delete
+let blockModalCtx = null;
+function openBlockModal(agentId, di, startMin, endMin, bi){
+  blockModalCtx = {agentId, di, startMin, endMin, bi};
+  const a = AGENTS.find(x=>x.id===agentId);
+  const h_start = String(Math.floor(startMin/60)).padStart(2,'0')+':'+String(startMin%60).padStart(2,'0');
+  const h_end   = String(Math.floor(endMin/60)).padStart(2,'0')+':'+String(endMin%60).padStart(2,'0');
+  document.getElementById('modal-title').textContent = a.nom;
+  document.getElementById('modal-sub').textContent = `${DAYS[di]} · ${h_start} → ${h_end}`;
+  const acts = [
+    {id:'front',label:'🎧 Front'},
+    {id:'back',label:'🖥️ Back'},
+    {id:'RS',label:'📋 RS'},
+    {id:'FO',label:'🎓 FO'},
+    {id:'reunion',label:'🗓️ Réunion'},
+    {id:'formation',label:'📚 Formation'},
+    {id:'repos',label:'🏖️ Repos'},
+  ];
+  let grid = acts.map(ac=>
+    `<button class="act-btn ${ac.id}" onclick="setBlockActivity('${ac.id}')">${ac.label}</button>`
+  ).join('');
+  if(bi !== undefined){
+    grid += `<button class="act-btn" style="grid-column:1/-1;background:#fee2e2;border-color:#ef4444;color:#991b1b" onclick="deleteBlock()">🗑️ Supprimer ce bloc</button>`;
+  }
+  document.getElementById('modal-acts').innerHTML = grid;
+  document.getElementById('modal').classList.add('open');
+}
+
+function setBlockActivity(act){
+  if(!blockModalCtx) return;
+  const {agentId, di, startMin, endMin, bi} = blockModalCtx;
+  let blocks = slotsToBlocks(agentId, di);
+  if(bi !== undefined){
+    blocks[bi].act = act;
+  } else {
+    // Add new block — merge/split existing
+    blocks.push({act, startMin, endMin});
+  }
+  blocksToSlots(agentId, di, blocks);
+  closeModal(); renderAll();
+}
+
+function deleteBlock(){
+  if(!blockModalCtx) return;
+  const {agentId, di, bi} = blockModalCtx;
+  if(bi === undefined){ closeModal(); return; }
+  let blocks = slotsToBlocks(agentId, di);
+  // Set deleted block's slots to repos
+  const b = blocks[bi];
+  SLOTS.forEach((slot,si)=>{
+    const m=toMin(slot);
+    if(m>=b.startMin && m<b.endMin && !isLocked(agentId,di,si))
+      planning[agentId][di][si]='repos';
+  });
+  closeModal(); renderAll();
+}
+
+// Override original openModal to use block modal
+function openModal(agentId, di, si){
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di];
+  const m = toMin(SLOTS[si]);
+  openBlockModal(agentId, di, m, m+60, undefined);
+}
+
+
+// ===== MODAL =====
+function openModal(agentId, di, si){
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di];
+  modalCtx={agentId,di,si};
+  document.getElementById('modal-title').textContent = `${a.nom}`;
+  const isActiveSlot = tr ? getSlotStatus(tr, si) === 'actif' : false;
+  document.getElementById('modal-sub').textContent = `${DAYS[di]} ${DATES[di]} · ${si!==null?SLOTS[si]:'Journée complète'}${isActiveSlot?' — Front/Back : bloc 1h minimum':''}`;
+  const acts=[
+    {id:'front',label:'🎧 Front'},
+    {id:'back',label:'🖥️ Back'},
+    {id:'reunion',label:'📋 Réunion'},
+    {id:'formation',label:'📚 Formation'},
+    {id:'repos',label:'🏖️ Repos / Absent'},
+    {id:'RS',label:'📋 RS (Réunion service)'},
+    {id:'FO',label:'🎓 FO (Formation)'},
+  ];
+  document.getElementById('modal-acts').innerHTML = acts.map(ac=>
+    `<button class="act-btn ${ac.id}" onclick="setActivity('${ac.id}')">${ac.label}</button>`
+  ).join('') + `<button class="act-btn" style="grid-column:1/-1;background:#f1f5f9" onclick="setActivityRange('front','matin')">Front toute la matinée</button>
+   <button class="act-btn" style="grid-column:1/-1;background:#f1f5f9" onclick="setActivityRange('front','apm')">Front tout l'après-midi</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function setActivity(act){
+  if(!modalCtx) return;
+  const {agentId,di,si} = modalCtx;
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di];
+  if(!planning[agentId]) planning[agentId]={};
+  if(!planning[agentId][di]) planning[agentId][di]={};
+
+  // For front/back: enforce minimum 1h block (4 consecutive slots)
+  if(act === 'front' || act === 'back'){
+    // Determine available active slots for this agent around si
+    const t = TRANCHES_DEF[tr];
+    const isActive = (idx) => {
+      if(idx < 0 || idx >= SLOTS.length) return false;
+      return getSlotStatus(tr, idx) === 'actif';
+    };
+
+    // Find best 4-slot window containing si where all slots are active
+    // Try to start the block at si, then shift back if needed
+    let bestStart = si;
+    // Walk back to find earliest valid start in a 4-slot window containing si
+    for(let start = si; start >= Math.max(0, si-3); start--){
+      const allActive = [0,1,2,3].every(off => isActive(start+off));
+      if(allActive){ bestStart = start; break; }
+    }
+    // Verify the window is valid (all 4 slots active)
+    const windowOk = [0,1,2,3].every(off => isActive(bestStart+off));
+    if(windowOk){
+      // Check if this block overlaps any non-modifiable slot (RS, pause)
+      const blocked = [0,1,2,3].some(off => {
+        const cur = planning[agentId][di][bestStart+off];
+        return cur === 'RS' || cur === 'pause';
+      });
+      if(blocked){
+        // Try to fit 4 slots starting at si going forward
+        let altStart = si;
+        let altOk = false;
+        for(let start = si; start <= si+3; start++){
+          const ok = [0,1,2,3].every(off => isActive(start+off) &&
+            planning[agentId][di][start+off] !== 'RS' &&
+            planning[agentId][di][start+off] !== 'pause');
+          if(ok){ altStart = start; altOk = true; break; }
+        }
+        if(altOk){
+          [0,1,2,3].forEach(off => planning[agentId][di][altStart+off] = act);
+        } else {
+          alert('Impossible de placer un bloc de 1h (4 créneaux) sans chevaucher une pause ou une RS.');
+          closeModal(); return;
+        }
+      } else {
+        [0,1,2,3].forEach(off => planning[agentId][di][bestStart+off] = act);
+      }
+    } else {
+      // Not enough consecutive active slots — just set the single slot
+      planning[agentId][di][si] = act;
+    }
+  } else {
+    planning[agentId][di][si] = act;
+  }
+  closeModal(); renderAll();
+}
+
+function setActivityRange(act, period){
+  if(!modalCtx) return;
+  const {agentId,di} = modalCtx;
+  const a = AGENTS.find(x=>x.id===agentId);
+  const tr = a.t[di]; if(!tr) return;
+  const t = TRANCHES_DEF[tr]; if(!t) return;
+  if(!planning[agentId]) planning[agentId]={};
+  if(!planning[agentId][di]) planning[agentId][di]={};
+  SLOTS.forEach((_, si) => {
+    const sm = toMin(SLOTS[si]);
+    const cur = planning[agentId][di][si];
+    if(cur === 'RS' || cur === 'pause') return; // preserve RS and pause
+    if(period==='matin' && sm >= toMin(t.matin[0]) && sm < toMin(t.matin[1]))
+      planning[agentId][di][si] = act;
+    if(period==='apm' && sm >= toMin(t.apm[0]) && sm < toMin(t.apm[1]))
+      planning[agentId][di][si] = act;
+  });
+  closeModal(); renderAll();
+}
+
+function closeModal(){ document.getElementById('modal').classList.remove('open'); modalCtx=null; }
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+// ===== METRICS =====
+function renderMetrics(){
+  const di = currentDay;
+  const present = AGENTS.filter(a=>a.t[di]).length;
+  const absent  = AGENTS.length - present;
+  const needs   = calcNeeds(di);
+  const peak    = Math.max(...needs);
+  const totalVol= ['FNSEA','DSN','L9','PS','SEVEANE','AFFIL'].reduce((s,l)=>s+VOLUMES[l][di],0);
+  const fronts  = AGENTS.filter(a=>SLOTS.some((_,si)=>planning[a.id]?.[di]?.[si]==='front')).length;
+  // Compute weekly back hours
+  let weekBackH = 0;
+  for(let d=0;d<5;d++){
+    AGENTS.forEach(a=>{
+      SLOTS.forEach((_,si)=>{ if(planning[a.id]?.[d]?.[si]==='back') weekBackH+=0.25; });
+    });
+  }
+  const backPct = Math.round(weekBackH/Math.max(1,OBJECTIF_BACK_H)*100);
+  const backColor = backPct>=100?'#10b981':backPct>=75?'#f59e0b':'#ef4444';
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="ml">Présents</div><div class="mv">${present}</div><div class="ms">${absent} absents</div></div>
+    <div class="metric"><div class="ml">Appels à traiter</div><div class="mv">${totalVol}</div><div class="ms">objectif 80% décrochés</div></div>
+    <div class="metric"><div class="ml">Pic besoin</div><div class="mv">${peak}</div><div class="ms">agents requis</div></div>
+    <div class="metric"><div class="ml">Agents Front</div><div class="mv">${fronts}</div><div class="ms">affectés auj.</div></div>
+    <div class="metric"><div class="ml">Sous-staffés</div><div class="mv" style="color:var(--warn)">${needs.filter((n,si)=>n>0&&(AGENTS.filter(a=>planning[a.id]?.[di]?.[si]==='front').length)<n).length}</div><div class="ms">créneaux 15min</div></div>
+    <div class="metric" style="border-left:3px solid ${backColor}"><div class="ml">Back semaine</div><div class="mv" style="color:${backColor}">${weekBackH.toFixed(0)}h</div><div class="ms">obj. ${OBJECTIF_BACK_H}h (${backPct}%)</div></div>
+  `;
+}
+
+// ===== VUE SEMAINE =====
+function agentDayStatsW(agentId, dayIdx){
+  const slots = planning[agentId]?.[dayIdx] || {};
+  const active = Object.values(slots).filter(v => v !== 'repos' && v !== 'pause');
+  const total = active.length;
+  if(!total) return {front:0, back:0, other:0, total:0, backSlots:0, frontSlots:0};
+  const frontSlots = active.filter(v=>v==='front').length;
+  const backSlots  = active.filter(v=>v==='back').length;
+  return {
+    front: Math.round(frontSlots/total*100),
+    back:  Math.round(backSlots/total*100),
+    other: Math.round((total-frontSlots-backSlots)/total*100),
+    total,
+    frontSlots,
+    backSlots,
+    // convert slots (15min each) to hours
+    backH: Math.round(backSlots * 15 / 60 * 10) / 10,
+    frontH: Math.round(frontSlots * 15 / 60 * 10) / 10
+  };
+}
+function agentWeekStatsW(agentId){
+  let frontSlots=0,backSlots=0,other=0,total=0;
+  for(let d=0;d<5;d++){
+    const s=agentDayStatsW(agentId,d);
+    frontSlots += s.frontSlots||0;
+    backSlots  += s.backSlots||0;
+    other      += Math.round(s.other*s.total/100);
+    total      += s.total;
+  }
+  if(!total) return {front:0,back:0,other:0,backH:0,frontH:0,frontSlots:0,backSlots:0,total:0};
+  return {
+    front:  Math.round(frontSlots/total*100),
+    back:   Math.round(backSlots/total*100),
+    other:  Math.round(other/total*100),
+    backH:  Math.round(backSlots * 15 / 60 * 10) / 10,
+    frontH: Math.round(frontSlots * 15 / 60 * 10) / 10,
+    frontSlots, backSlots, total
+  };
+}
+function miniBar(f,b,o){
+  return `<div style="display:flex;height:5px;border-radius:2px;overflow:hidden;width:100%;margin-top:2px"><div style="width:${f}%;background:#3b82f6"></div><div style="width:${b}%;background:#10b981"></div><div style="width:${o}%;background:#f59e0b"></div></div>`;
+}
+function renderSemaine(){
+  // Totaux back/front toute l'équipe sur la semaine
+  const teamTotals = {backSlots:0, frontSlots:0, agents:0};
+  AGENTS.forEach(a => {
+    if(!DAYS.some((_,di)=>a.t[di])) return;
+    teamTotals.agents++;
+    for(let d=0;d<5;d++){
+      const s = agentDayStatsW(a.id, d);
+      teamTotals.backSlots  += s.backSlots||0;
+      teamTotals.frontSlots += s.frontSlots||0;
+    }
+  });
+  const teamBackH  = Math.round(teamTotals.backSlots  * 15/60 * 10)/10;
+  const teamFrontH = Math.round(teamTotals.frontSlots * 15/60 * 10)/10;
+  const teamTotal  = teamTotals.backSlots + teamTotals.frontSlots;
+  const teamBackPct  = teamTotal ? Math.round(teamTotals.backSlots/teamTotal*100) : 0;
+  const teamFrontPct = teamTotal ? Math.round(teamTotals.frontSlots/teamTotal*100) : 0;
+  // Alert = agent whose daily front% is under 50% on at least one worked day
+  const teamAlertCount = AGENTS.filter(a => {
+    if(!DAYS.some((_,di)=>a.t[di])) return false;
+    return DAYS.some((_,di) => {
+      if(!a.t[di]) return false;
+      const ds = agentDayStatsW(a.id, di);
+      return ds.total > 0 && ds.front < 50;
+    });
+  }).length;
+
+  let html = `<div style="background:var(--navy);color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div style="font-size:12px;font-weight:700">📊 Équipe — Semaine complète</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;color:#93c5fd">${teamFrontH}h</div>
+        <div style="font-size:10px;color:#93c5fd;opacity:.8">Front (${teamFrontPct}%)</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;color:#6ee7b7">${teamBackH}h</div>
+        <div style="font-size:10px;color:#6ee7b7;opacity:.8">Back (${teamBackPct}%)</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;color:#fff">${teamTotals.agents}</div>
+        <div style="font-size:10px;color:#cbd5e1">agents actifs</div>
+      </div>
+      <div style="flex:1;min-width:120px">
+        <div style="font-size:10px;color:#94a3b8;margin-bottom:4px">Répartition équipe</div>
+        <div style="display:flex;height:10px;border-radius:5px;overflow:hidden">
+          <div style="width:${teamFrontPct}%;background:#3b82f6"></div>
+          <div style="width:${teamBackPct}%;background:#10b981"></div>
+        </div>
+        <div style="margin-top:4px;font-size:9px;color:#94a3b8">objectif ≥ 50% front / agent</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;color:${teamAlertCount===0?'#6ee7b7':'#fca5a5'}">${teamAlertCount}</div>
+        <div style="font-size:10px;color:${teamAlertCount===0?'#6ee7b7':'#fca5a5'};opacity:.9">sous 50% front</div>
+      </div>
+    </div>
+  </div>`;
+
+  html += '<div style="overflow:auto"><table id="week-table-inner" style="border-collapse:collapse;min-width:max-content"><thead><tr>';
+  html += `<th style="background:var(--navy);color:#fff;padding:6px 10px;min-width:170px;font-size:10px;text-align:left;position:sticky;left:0;z-index:5">Agent</th>`;
+  html += `<th style="background:var(--navy2);color:#fff;padding:6px 8px;font-size:10px;text-align:center;min-width:90px">% Semaine</th>`;
+  DAYS.forEach((d,di)=>html+=`<th style="background:var(--navy);color:#fff;padding:6px 8px;font-size:10px;text-align:center;min-width:110px">${d} ${DATES[di]}</th>`);
+  html+='</tr></thead><tbody>';
+  AGENTS.forEach(a=>{
+    const ws = agentWeekStatsW(a.id);
+    if(!DAYS.some((_,di)=>a.t[di])) return;
+    // Check if any worked day is under 50% front
+    const dayAlerts = DAYS.map((_,di) => {
+      if(!a.t[di]) return false;
+      const ds = agentDayStatsW(a.id, di);
+      return ds.total > 0 && ds.front < 50;
+    });
+    const hasAlert = dayAlerts.some(Boolean);
+    const alertDaysCount = dayAlerts.filter(Boolean).length;
+    html+=`<tr style="border-bottom:1px solid var(--border);${hasAlert?'background:#fff7f7':''}">`;
+    html+=`<td style="padding:4px 10px;font-size:11px;font-weight:600;color:var(--navy);min-width:170px;position:sticky;left:0;background:${hasAlert?'#fff7f7':'var(--white)'}">
+      ${hasAlert?`<span style="color:#ef4444;font-size:10px;margin-right:4px" title="${alertDaysCount} jour(s) sous 50% front">⚠️</span>`:''}${a.nom}<br>
+      <span style="font-size:9px;color:var(--muted)">${a.grh}${hasAlert?` · <span style="color:#ef4444">${alertDaysCount}j &lt;50%</span>`:''}</span>
+    </td>`;
+    html+=`<td style="text-align:center;padding:4px 6px;border-right:2px solid var(--border);min-width:90px;background:${hasAlert?'#fee2e2':''}">
+      <div style="font-size:9px;color:${hasAlert?'#b91c1c':'#1e40af'};font-weight:700">${ws.front}% Front${hasAlert?` (⚠️${alertDaysCount}j)`:''}</div>
+      <div style="font-size:9px;color:#065f46;font-weight:700">${ws.back}% Back</div>
+      <div style="font-size:9px;color:#065f46;font-weight:600;opacity:.8">${ws.backH}h de back</div>
+      ${ws.other>0?`<div style="font-size:9px;color:#92400e;font-weight:700">${ws.other}% Autre</div>`:''}
+      ${miniBar(ws.front,ws.back,ws.other)}
+    </td>`;
+    DAYS.forEach((_,di)=>{
+      const tr = a.t[di];
+      if(!tr){
+        html+=`<td style="text-align:center;padding:4px;background:#f8fafc"><span style="font-size:9px;color:var(--muted)">Repos</span></td>`;
+      } else {
+        const ds = agentDayStatsW(a.id, di);
+        const cls = TRANCHE_CLS[tr]||'t1';
+        const dayWarn = ds.total > 0 && ds.front < 50;
+        html+=`<td style="text-align:center;padding:4px 6px;vertical-align:middle;background:${dayWarn?'#fee2e2':''}">
+          <span class="cell ${cls}" style="width:52px">${tr}</span>
+          <div style="font-size:9px;color:${dayWarn?'#b91c1c':'#1e40af'};font-weight:700;margin-top:2px">${ds.front}% F${dayWarn?' ⚠️':''}</div>
+          <div style="font-size:9px;color:#065f46;font-weight:700">${ds.back}% B · ${ds.backH}h</div>
+          ${ds.other>0?`<div style="font-size:9px;color:#92400e;font-weight:700">${ds.other}% A</div>`:''}
+          ${miniBar(ds.front,ds.back,ds.other)}
+        </td>`;
+      }
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table></div>';
+  document.getElementById('week-table').innerHTML=html;
+}
+
+// ===== BESOINS =====
+function renderBesoins(){
+  let html='';
+  DAYS.forEach((day,di)=>{
+    const needs=calcNeeds(di);
+    html+=`<div style="margin-bottom:20px"><h4 style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--navy)">${day} ${DATES[di]}</h4><div style="display:flex;flex-wrap:wrap;gap:3px;">`;
+    SLOTS.forEach((s,si)=>{
+      const n=needs[si];
+      const f=AGENTS.filter(a=>planning[a.id]?.[di]?.[si]==='front').length;
+      const cls=n===0?'n-zero':f>=n?'n-ok':f>=Math.ceil(n*.8)?'n-warn':'n-crit';
+      html+=`<div class="${cls}" style="width:58px;padding:3px 2px;border-radius:3px;text-align:center;font-size:9px;font-weight:600;border:1px solid rgba(0,0,0,.05)">
+        <div style="font-size:8px;opacity:.7">${s}</div>
+        <div>Req: ${n}</div>
+        <div>OK: ${f}</div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('besoins-content').innerHTML=html;
+}
+
+// ===== AGENTS TABLE =====
+function renderAgents(){
+  let html=`<thead><tr>
+    <th style="background:var(--navy);color:#fff;padding:6px 10px;font-size:10px;text-align:left">Agent</th>
+    <th style="background:var(--navy);color:#fff;padding:6px 8px;font-size:10px">Type</th>
+    <th style="background:var(--navy);color:#fff;padding:6px 8px;font-size:10px;min-width:400px">Compétences (niveau / actif)</th>
+  </tr></thead><tbody>`;
+  AGENTS.forEach(a=>{
+    const active=Object.values(a.skills).filter(s=>s.a).length;
+    const total=Object.keys(a.skills).length;
+    const type=active<=1?'Mono':active<=2?'Bi':'Multi';
+    const tcolor=active<=1?'#ef4444':active<=2?'#f59e0b':'#10b981';
+    const skHtml=Object.entries(a.skills).map(([k,v])=>
+      `<span class="sk${v.a?'':' disabled'}" style="background:${SKILL_COLORS[k]||'#94a3b8'}22;color:${SKILL_COLORS[k]||'#94a3b8'};border:1px solid ${SKILL_COLORS[k]||'#94a3b8'}66;margin-right:3px">${k} ${v.l}${v.a?'':'✗'}</span>`
+    ).join('');
+    html+=`<tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:5px 10px;font-size:11px;font-weight:600;color:var(--navy)">${a.nom}</td>
+      <td style="padding:5px 8px;text-align:center"><span style="color:${tcolor};font-weight:700;font-size:10px">${type}</span></td>
+      <td style="padding:5px 8px">${skHtml}</td>
+    </tr>`;
+  });
+  html+='</tbody>';
+  document.getElementById('agents-table').innerHTML=html;
+}
+
+// ===== NAVIGATION =====
+function setDay(di){
+  currentDay=di;
+  document.querySelectorAll('.day-btn').forEach((b,i)=>b.classList.toggle('active',i===di));
+  document.getElementById('topbar-title').textContent=`${DAYS[di]} ${DATES[di]}/2026`;
+  renderAll();
+}
+function changeDay(dir){
+  setDay(Math.max(0,Math.min(4,currentDay+dir)));
+}
+
+// ===== IA COPILOT (with direct planning modification) =====
+let chatHistory = [];
+
+// Serialize current planning state for the AI
+function serializePlanning(){
+  const result = {};
+  DAYS.forEach((day, di) => {
+    result[day] = {};
+    AGENTS.forEach(a => {
+      if(!a.t[di]) return;
+      const blocks = slotsToBlocks(a.id, di);
+      const frontH = blocks.filter(b=>b.act==='front').reduce((s,b)=>s+(b.endMin-b.startMin)/60,0);
+      const backH  = blocks.filter(b=>b.act==='back').reduce((s,b)=>s+(b.endMin-b.startMin)/60,0);
+      result[day][a.nom] = {
+        tranche: a.t[di],
+        secteur: AGENT_SECTEUR[a.id],
+        statut: CDD_IDS.has(a.id)?'CDD':'CDI',
+        blocs: blocks.map(b=>`${b.act} ${Math.floor(b.startMin/60)}h${String(b.startMin%60).padStart(2,'0')}-${Math.floor(b.endMin/60)}h${String(b.endMin%60).padStart(2,'0')}`),
+        frontH: Math.round(frontH*10)/10,
+        backH:  Math.round(backH*10)/10,
+        pctFront: Math.round(frontH/(frontH+backH+.001)*100)
+      };
+    });
+  });
+  return result;
+}
+
+// Build system prompt with live planning state
+function buildSystemPromptLive(){
+  const planState = serializePlanning();
+  // Build context inline (no dependency on external function)
+  const di = currentDay;
+  const jour = DAYS[di]+' '+DATES[di];
+  const presents = AGENTS.filter(a=>a.t[di]).length;
+  const weekBackH = (() => {
+    let h=0;
+    for(let d=0;d<5;d++) AGENTS.forEach(a=>SLOTS.forEach((_,si)=>{ if(planning[a.id]?.[d]?.[si]==='back') h+=0.25; }));
+    return Math.round(h*10)/10;
+  })();
+  const alertsFront50 = AGENTS.filter(a=>{
+    if(!a.t[di]) return false;
+    const slots = planning[a.id]?.[di]||{};
+    const active = Object.values(slots).filter(v=>v!=='repos'&&v!=='pause');
+    if(!active.length) return false;
+    const front = active.filter(v=>v==='front').length;
+    return Math.round(front/active.length*100) < 50;
+  }).map(a=>a.nom);
+  const needs = calcNeeds(di);
+  const underStaffed = needs.filter((n,si)=>n>0&&AGENTS.filter(a=>planning[a.id]?.[di]?.[si]==='front').length<n).length;
+  const secSummary = [1,2,3,4,5].map(s=>{
+    const sa = AGENTS.filter(a=>AGENT_SECTEUR[a.id]===s&&a.t[di]);
+    const f = sa.filter(a=>SLOTS.some((_,si)=>planning[a.id]?.[di]?.[si]==='front')).length;
+    return `Secteur ${s}: ${sa.length} agents, ${f} front, ${sa.length-f} back`;
+  }).join('\n');
+
+  return `Tu es un copilote expert en gestion de planning de centre d'appels. Tu peux MODIFIER DIRECTEMENT le planning en retournant des actions JSON.
+
+ÉTAT ACTUEL DU PLANNING (semaine 25) :
+${JSON.stringify(planState, null, 1)}
+
+COUVERTURE PAR SECTEUR aujourd'hui (${jour}) :
+${secSummary}
+
+AGENTS SOUS 50% FRONT : ${alertsFront50.join(', ')||'aucun'}
+HEURES BACK SEMAINE : ${weekBackH}h / objectif ${OBJECTIF_BACK_H}h
+CRÉNEAUX SOUS-STAFFÉS : ${underStaffed}
+
+RÈGLES :
+- Appels fermés 12h-14h
+- Min 50% front/agent/jour
+- Back min 1h consécutive
+- Aucune ligne à 0 agent compétent
+- Lignes : FNSEA, DSN, L9, PS, SEV, AFFIL
+
+POUR MODIFIER LE PLANNING, retourne un JSON d'actions dans ce format EXACT (en plus de ta réponse textuelle) :
+<actions>
+[
+  {"agent": "Nom Prénom", "jour": "Lundi", "action": "set_block", "debut": "09:00", "fin": "12:00", "activite": "back"},
+  {"agent": "Nom Prénom", "jour": "Mardi", "action": "set_block", "debut": "13:15", "fin": "17:00", "activite": "front"}
+]
+</actions>
+
+activite possible : front, back, RS, FO, reunion, formation, repos
+Si tu ne modifies rien, n'inclus pas de bloc <actions>.
+Réponds TOUJOURS en français. Explique ce que tu fais et pourquoi.`;
+}
+
+// Apply actions returned by the AI
+function applyAIActions(actionsJson){
+  let applied = 0;
+  const errors = [];
+  try {
+    const actions = JSON.parse(actionsJson);
+    actions.forEach(action => {
+      const agent = AGENTS.find(a => a.nom === action.agent);
+      if(!agent){ errors.push(`Agent inconnu: ${action.agent}`); return; }
+      const di = DAYS.indexOf(action.jour);
+      if(di === -1){ errors.push(`Jour inconnu: ${action.jour}`); return; }
+      if(!agent.t[di]){ errors.push(`${action.agent} absent le ${action.jour}`); return; }
+
+      const startMin = timeStrToMin(action.debut);
+      const endMin   = timeStrToMin(action.fin);
+      if(isNaN(startMin)||isNaN(endMin)||endMin<=startMin){
+        errors.push(`Horaires invalides pour ${action.agent}: ${action.debut}-${action.fin}`);
+        return;
+      }
+
+      // Apply slots
+      if(!planning[agent.id]) planning[agent.id]={};
+      if(!planning[agent.id][di]) planning[agent.id][di]={};
+      SLOTS.forEach((slot,si)=>{
+        const m = toMin(slot);
+        if(m >= startMin && m < endMin){
+          if(!isLocked(agent.id,di,si)) planning[agent.id][di][si] = action.activite;
+        }
+      });
+      applied++;
+    });
+  } catch(e){
+    errors.push('Erreur parsing JSON actions: '+e.message);
+  }
+  return {applied, errors};
+}
+
+function timeStrToMin(s){
+  if(!s) return NaN;
+  const clean = s.replace('h',':').replace(/\s/g,'');
+  const parts = clean.split(':');
+  if(parts.length < 2) return NaN;
+  return parseInt(parts[0])*60 + parseInt(parts[1]);
+}
+
+function addChatMsg(text, role, id){
+  const cont = document.getElementById('chat-messages');
+  if(!cont) return;
+  const div = document.createElement('div');
+  div.style.cssText = `display:flex;${role==='user'?'justify-content:flex-end':''}`;
+  if(id) div.id = id;
+  const b = document.createElement('div');
+  const isUser = role==='user';
+  const isThinking = role==='thinking';
+  b.style.cssText = `max-width:88%;padding:8px 12px;border-radius:8px;font-size:11px;line-height:1.6;white-space:pre-wrap;
+    ${isUser ? 'background:var(--accent);color:#fff;border-bottom-right-radius:2px'
+    : isThinking ? 'background:#f1f5f9;color:var(--muted);font-style:italic;border:1px solid var(--border)'
+    : 'background:#f1f5f9;color:var(--text);border:1px solid var(--border);border-bottom-left-radius:2px'}`;
+  b.textContent = text;
+  div.appendChild(b);
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+async function sendChat(){
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  await doChat(msg);
+}
+
+function quickAsk(msg){ doChat(msg); }
+
+async function doChat(msg){
+  addChatMsg(msg, 'user');
+  chatHistory.push({role:'user', content:msg});
+
+  const btn = document.getElementById('btn-send');
+  btn.disabled = true;
+  const tid = 'thinking-'+Date.now();
+  addChatMsg('Analyse du planning en cours...', 'thinking', tid);
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1200,
+        system: buildSystemPromptLive(),
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const fullReply = data.content?.[0]?.text || 'Impossible de répondre.';
+
+    // Extract and apply actions if present
+    const actionsMatch = fullReply.match(/<actions>([\s\S]*?)<\/actions>/);
+    let displayReply = fullReply.replace(/<actions>[\s\S]*?<\/actions>/g, '').trim();
+
+    document.getElementById(tid)?.remove();
+
+    if(actionsMatch){
+      const {applied, errors} = applyAIActions(actionsMatch[1].trim());
+      if(applied > 0){
+        displayReply += `
+
+✅ ${applied} modification(s) appliquée(s) directement dans le planning.`;
+        if(errors.length) displayReply += `
+⚠️ ${errors.join(', ')}`;
+        addChatMsg(displayReply, 'bot');
+        renderAll(); // refresh planning view
+      } else {
+        if(errors.length) displayReply += `
+⚠️ Modifications non appliquées : ${errors.join(', ')}`;
+        addChatMsg(displayReply, 'bot');
+      }
+    } else {
+      addChatMsg(displayReply, 'bot');
+    }
+
+    chatHistory.push({role:'assistant', content:fullReply});
+  } catch(e){
+    document.getElementById(tid)?.remove();
+    addChatMsg('Erreur : '+e.message, 'bot');
+  }
+  btn.disabled = false;
+}
+
+async function runAnalysis(){
+  const btn = document.getElementById('btn-analyze');
+  const result = document.getElementById('analysis-result');
+  btn.disabled = true;
+  btn.textContent = 'Analyse...';
+  result.innerHTML = '<div style="color:var(--muted);text-align:center;padding:40px">Analyse en cours...</div>';
+
+  const planState = serializePlanning();
+  const di2 = currentDay;
+  const ctxSummary = DAYS.map((d,i)=>{
+    const p=AGENTS.filter(a=>a.t[i]).length;
+    const v=Object.values(VOLUMES).reduce((s,arr)=>s+arr[i],0);
+    return `${d}: ${p} présents, ${v} appels`;
+  }).join(' | ');
+
+  const prompt = `Analyse ce planning et retourne UNIQUEMENT un JSON valide sans balises markdown :
+{"score":<1-10>,"resume":"<2-3 phrases>","alertes":["<alerte>"],"suggestions":["<suggestion concrète avec nom agent>"],"equilibre_back":"<commentaire vs objectif 120h>","points_positifs":["<point fort>"]}
+
+Semaine : ${ctxSummary}
+Planning : ${JSON.stringify(planState)}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1200,
+        messages:[{role:'user', content:prompt}]
+      })
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const text = data.content?.[0]?.text||'{}';
+    const clean = text.replace(/```json/g,'').replace(/```/g,'').trim();
+    const r = JSON.parse(clean);
+    const scoreColor = r.score>=8?'#10b981':r.score>=6?'#f59e0b':'#ef4444';
+    result.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:10px">
+        <div style="font-size:28px;font-weight:800;color:${scoreColor}">${r.score}/10</div>
+        <div style="font-size:11px;line-height:1.6">${r.resume||''}</div>
+      </div>
+      ${r.alertes?.length?`<div style="margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:#ef4444;margin-bottom:4px">⚠️ ALERTES</div>${r.alertes.map(a=>`<div style="font-size:11px;padding:3px 0;border-bottom:1px solid #fee2e2;color:#991b1b">• ${a}</div>`).join('')}</div>`:''}
+      ${r.suggestions?.length?`<div style="margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:#1e40af;margin-bottom:4px">💡 SUGGESTIONS</div>${r.suggestions.map(s=>`<div style="font-size:11px;padding:3px 0;border-bottom:1px solid #dbeafe">• ${s}</div>`).join('')}</div>`:''}
+      <div style="font-size:11px;color:var(--muted);padding-top:6px">📊 ${r.equilibre_back||''}</div>
+      ${r.points_positifs?.length?`<div style="margin-top:8px"><div style="font-size:10px;font-weight:700;color:#065f46;margin-bottom:4px">✅ POINTS POSITIFS</div>${r.points_positifs.map(p=>`<div style="font-size:11px;padding:2px 0;color:#065f46">• ${p}</div>`).join('')}</div>`:''}
+    `;
+  } catch(e){
+    result.innerHTML = `<div style="color:#ef4444;font-size:11px">Erreur : ${e.message}</div>`;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Analyser le planning';
+}
+
+// Add initial bot message when tab opens
+// Add initial bot message when tab opens
+function initIATab(){
+  const cont = document.getElementById('chat-messages');
+  if(cont && cont.children.length === 0){
+    addChatMsg(`Bonjour ! Je suis votre copilote planning.
+
+Je connais votre planning, les volumes d'appels, les compétences des agents et les règles métier.
+
+Exemples :
+• Qui peut aller en back mardi matin ?
+• Quels agents sont sous 50% de front ?
+• Rééquilibre le back entre secteurs 2 et 3`, 'bot');
+  }
+}
+
+function showTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  const idx=['planning','semaine','besoins','agents'].indexOf(name);
+  document.querySelectorAll('.sb-item')[idx]?.classList.add('active');
+  if(name==='semaine') renderSemaine();
+  if(name==='besoins') renderBesoins();
+  if(name==='agents') renderAgents();
+  if(name==='ia') initIATab();
+}
+
+// ===== SIDEBAR STATS =====
+function updateSBStats(){
+  const di=currentDay;
+  const present=AGENTS.filter(a=>a.t[di]).length;
+  const totalVol=['FNSEA','DSN','L9','PS','SEVEANE','AFFIL'].reduce((s,l)=>s+VOLUMES[l][di],0);
+  document.getElementById('sb-stats').innerHTML=
+    `📅 ${DAYS[di]} ${DATES[di]}<br>👥 ${present}/${AGENTS.length} présents<br>📞 ${totalVol} appels`;
+}
+
+// ===== EXPORT =====
+function exportCSV(){
+  const di=currentDay;
+  let csv='Agent;GRH;Tranche;'+SLOTS.join(';')+'\n';
+  AGENTS.forEach(a=>{
+    const tr=a.t[di]||'Repos';
+    const cells=SLOTS.map((_,si)=>planning[a.id]?.[di]?.[si]||'-').join(';');
+    csv+=`"${a.nom}";${a.grh};${tr};${cells}\n`;
+  });
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  Object.assign(document.createElement('a'),{href:url,download:`planning_${DAYS[di]}_${DATES[di].replace('/','')}.csv`}).click();
+}
+
+function renderAll(){
+  renderMetrics();
+  renderPlanning();
+  updateSBStats();
+  setTimeout(updateTimeLine, 50); // slight delay so DOM is ready
+}
+
+// Update time line every 30 seconds
+setInterval(() => { if(document.getElementById('panel-planning').classList.contains('active')) updateTimeLine(); }, 30000);
+
+// ===== CURRENT TIME INDICATOR =====
+function updateTimeLine(){
+  const now = new Date();
+  const currentMin = now.getHours()*60 + now.getMinutes();
+  document.querySelectorAll('.time-line').forEach(el=>el.remove());
+  if(currentMin < GANTT_START || currentMin > GANTT_END) return;
+
+  const x = minToX(currentMin) + 200 + 130; // LEFT_W + stat cols
+  const container = document.getElementById('gantt-container');
+  if(!container) return;
+
+  const inner = document.getElementById('gantt-inner');
+  if(!inner) return;
+
+  const line = document.createElement('div');
+  line.className = 'time-line';
+  line.style.cssText = `
+    position:absolute;
+    top:0;left:${x}px;
+    width:2px;height:100%;
+    background:#ef4444;
+    pointer-events:none;
+    z-index:30;
+    box-shadow:0 0 6px rgba(239,68,68,.5);
+  `;
+  const label = document.createElement('div');
+  label.style.cssText = `position:absolute;top:4px;left:50%;transform:translateX(-50%);
+    background:#ef4444;color:#fff;font-size:9px;font-weight:700;
+    padding:1px 5px;border-radius:3px;white-space:nowrap;`;
+  label.textContent = now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  line.appendChild(label);
+  inner.style.position='relative';
+  inner.appendChild(line);
+}
+
+// ===== MULTI-SELECT & BULK EDIT =====
+let selectedAgents = new Set(); // Set of agentIds
+let selPeriod = 'all'; // 'all' | 'matin' | 'apm'
+
+function toggleAgentSelect(agentId){
+  if(selectedAgents.has(agentId)){
+    selectedAgents.delete(agentId);
+  } else {
+    selectedAgents.add(agentId);
+  }
+  updateToolbar();
+  // Highlight selected rows
+  document.querySelectorAll('.gantt-row').forEach(row=>{
+    const aid = +row.dataset.agent;
+    row.style.background = selectedAgents.has(aid) ? '#fffbeb' : '';
+    // highlight agent label
+    const label = row.querySelector('[data-agent-label]');
+    if(label) label.style.borderLeft = selectedAgents.has(aid) ? '3px solid #f59e0b' : '';
+  });
+}
+
+function selectAll(){
+  const di = currentDay;
+  AGENTS.filter(a=>a.t[di]).forEach(a=>selectedAgents.add(a.id));
+  updateToolbar();
+  document.querySelectorAll('.gantt-row').forEach(row=>{ row.style.background='#fffbeb'; });
+}
+
+function selectSector(sec){
+  const di = currentDay;
+  AGENTS.filter(a=>a.t[di]&&AGENT_SECTEUR[a.id]===sec).forEach(a=>selectedAgents.add(a.id));
+  updateToolbar();
+  document.querySelectorAll('.gantt-row').forEach(row=>{
+    const aid = +row.dataset.agent;
+    if(selectedAgents.has(aid)) row.style.background='#fffbeb';
+  });
+}
+
+function clearSelection(){
+  selectedAgents.clear();
+  updateToolbar();
+  document.querySelectorAll('.gantt-row').forEach(row=>{ row.style.background=''; });
+}
+
+function updateToolbar(){
+  const tb = document.getElementById('action-toolbar');
+  const count = selectedAgents.size;
+  if(count > 0){
+    tb.classList.add('visible');
+    document.getElementById('tb-count').textContent = `${count} agent(s) sélectionné(s)`;
+  } else {
+    tb.classList.remove('visible');
+  }
+}
+
+function updateTbLabel(){
+  const labels = {all:'Journée',matin:'Matin',apm:'APM'};
+  // Update active button style
+  document.querySelectorAll('#action-toolbar .tb-btn').forEach(b=>{
+    if(['Journée','Matin','APM'].includes(b.textContent)){
+      b.style.background = b.textContent === labels[selPeriod] ? '#f59e0b' : '#4b5563';
+      b.style.color = b.textContent === labels[selPeriod] ? '#000' : '#fff';
+    }
+  });
+}
+
+function applyToSelected(act){
+  if(!selectedAgents.size) return;
+  const di = currentDay;
+  selectedAgents.forEach(agentId=>{
+    const a = AGENTS.find(x=>x.id===agentId);
+    if(!a||!a.t[di]) return;
+    const tr = a.t[di];
+    const t = TRANCHES_DEF[tr];
+    if(!planning[agentId]) planning[agentId]={};
+    if(!planning[agentId][di]) planning[agentId][di]={};
+    SLOTS.forEach((slot,si)=>{
+      const m = toMin(slot);
+      const status = getSlotStatus(tr, si);
+      if(status !== 'actif') return; // keep pause/repos
+      if(isLocked(agentId,di,si)) return; // keep RS/FO
+      // Filter by period
+      if(selPeriod==='matin' && m >= 12*60) return;
+      if(selPeriod==='apm'   && m < 14*60)  return;
+      planning[agentId][di][si] = act;
+    });
+  });
+  renderAll();
+  // Keep selection visible
+  const saved = new Set(selectedAgents);
+  setTimeout(()=>{
+    saved.forEach(id=>{
+      const row = document.querySelector(`.gantt-row[data-agent="${id}"]`);
+      if(row) row.style.background='#fffbeb';
+    });
+  }, 100);
+}
+
+// Keyboard shortcuts handled in range selection section
+
+// ===== SECTOR QUICK ACTIONS =====
+function sectorAction(sec, act, period){
+  // Quick way: select sector then apply
+  const prev = new Set(selectedAgents);
+  selectedAgents.clear();
+  selectSector(sec);
+  const prevPeriod = selPeriod;
+  selPeriod = period||'all';
+  applyToSelected(act);
+  selPeriod = prevPeriod;
+  selectedAgents = prev;
+  updateToolbar();
+}
+
+// ===== INIT =====
+autoAssignAll();
+
+// Thierry ROBIN : Formation (FO) tout le lundi en T4
+(function applyFO(){
+  const agentId = 31; // Thierry ROBIN
+  const di = 0; // Lundi
+  if(!planning[agentId]) planning[agentId] = {};
+  if(!planning[agentId][di]) planning[agentId][di] = {};
+  // T4: 08:54-12:30 et 13:15-17:15 — set all active slots to FO
+  SLOTS.forEach((slot, si) => {
+    const st = getSlotStatus('T4', si);
+    if(st === 'actif') planning[agentId][di][si] = 'FO';
+    else if(st === 'pause') planning[agentId][di][si] = 'pause';
+    else planning[agentId][di][si] = 'repos';
+  });
+})();
+
+// Réunion de service lundi 14h-15h pour tous
+(function applyRS(){
+  const di = 0; // Lundi
+  const rsSlots = SLOTS.reduce((acc, s, si) => {
+    const m = parseInt(s.split(':')[0])*60 + parseInt(s.split(':')[1]);
+    if(m >= 14*60 && m < 15*60) acc.push(si);
+    return acc;
+  }, []);
+  AGENTS.forEach(a => {
+    if(!a.t[di]) return; // absent ce jour
+    if(a.id === 31) return; // Thierry ROBIN : FO toute la journée
+    if(!planning[a.id]) planning[a.id] = {};
+    if(!planning[a.id][di]) planning[a.id][di] = {};
+    rsSlots.forEach(si => {
+      planning[a.id][di][si] = 'RS';
+    });
+  });
+})();
+
+renderAll();
+</script>
+
+<!-- ACTION TOOLBAR -->
+<div id="action-toolbar">
+  <span class="tb-info" id="tb-count">0 sélectionné(s)</span>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Affecter :</span>
+  <button class="tb-btn front"    onclick="applyToSelected('front')">🎧 Front</button>
+  <button class="tb-btn back"     onclick="applyToSelected('back')">🖥️ Back</button>
+  <button class="tb-btn RS"       onclick="applyToSelected('RS')">📋 RS</button>
+  <button class="tb-btn FO"       onclick="applyToSelected('FO')">🎓 FO</button>
+  <button class="tb-btn reunion"  onclick="applyToSelected('reunion')">🗓️ Réunion</button>
+  <button class="tb-btn formation" onclick="applyToSelected('formation')">📚 Formation</button>
+  <button class="tb-btn repos"    onclick="applyToSelected('repos')">🏖️ Repos</button>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Période :</span>
+  <button class="tb-btn" style="background:#4b5563;color:#fff" onclick="selPeriod='all';updateTbLabel()">Journée</button>
+  <button class="tb-btn" style="background:#4b5563;color:#fff" onclick="selPeriod='matin';updateTbLabel()">Matin</button>
+  <button class="tb-btn" style="background:#4b5563;color:#fff" onclick="selPeriod='apm';updateTbLabel()">APM</button>
+  <div class="tb-sep"></div>
+  <button class="tb-close" onclick="clearSelection()">✕ Désélectionner</button>
+</div>
+
+<!-- ACTIVITY POPUP -->
+<div id="activity-popup">
+  <h4 id="popup-agent-name">Agent</h4>
+  <div class="popup-sub" id="popup-day"></div>
+  <div class="popup-range" id="popup-range">08:30 → 12:00</div>
+  <div class="act-grid-pop">
+    <button class="act-pop-btn front"    onclick="applyRangeActivity('front')">🎧 Front</button>
+    <button class="act-pop-btn back"     onclick="applyRangeActivity('back')">🖥️ Back</button>
+    <button class="act-pop-btn RS"       onclick="applyRangeActivity('RS')">📋 RS</button>
+    <button class="act-pop-btn FO"       onclick="applyRangeActivity('FO')">🎓 FO</button>
+    <button class="act-pop-btn reunion"  onclick="applyRangeActivity('reunion')">🗓️ Réunion</button>
+    <button class="act-pop-btn formation" onclick="applyRangeActivity('formation')">📚 Formation</button>
+    <button class="act-pop-btn repos"    onclick="applyRangeActivity('repos')">🏖️ Repos</button>
+    <button class="act-pop-btn pause"    onclick="applyRangeActivity('pause')">⬛ Pause</button>
+  </div>
+  <button class="popup-close" onclick="closeActivityPopup()">✕ Annuler</button>
+</div>
+</body>
+</html>
